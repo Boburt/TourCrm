@@ -1,0 +1,53 @@
+{
+  "common": {
+    "welcome": "Добро пожаловать",
+    "login": "Войти",
+    "logout": "Выйти",
+    "email": "Email",
+    "password": "Пароль",
+    "confirmPassword": "Подтвердите пароль",
+    "register": "Зарегистрироваться",
+    "submit": "Отправить",
+    "cancel": "Отменить",
+    "save": "Сохранить",
+    "edit": "Редактировать",
+    "delete": "Удалить",
+    "search": "Поиск",
+    "loading": "Загрузка...",
+    "error": "Ошибка",
+    "success": "Успешно",
+    "close": "Закрыть"
+  },
+  "auth": {
+    "loginTitle": "Вход в систему",
+    "loginDescription": "Введите ваши данные для входа",
+    "registerTitle": "Регистрация",
+    "registerDescription": "Создайте новый аккаунт",
+    "forgotPassword": "Забыли пароль?",
+    "noAccount": "Нет аккаунта?",
+    "hasAccount": "Уже есть аккаунт?",
+    "loginSuccess": "Вход выполнен успешно",
+    "loginError": "Неверный email или пароль",
+    "logoutSuccess": "Выход выполнен успешно"
+  },
+  "nav": {
+    "dashboard": "Панель управления",
+    "clients": "Клиенты",
+    "bookings": "Бронирования",
+    "hotels": "Отели",
+    "tours": "Туры",
+    "guides": "Гиды",
+    "representatives": "Представители",
+    "finance": "Финансы",
+    "reports": "Отчеты",
+    "settings": "Настройки",
+    "profile": "Профиль"
+  },
+  "dashboard": {
+    "title": "Панель управления",
+    "totalClients": "Всего клиентов",
+    "totalBookings": "Всего бронирований",
+    "totalRevenue": "Общая выручка",
+    "activeGuides": "Активных гидов"
+  }
+}

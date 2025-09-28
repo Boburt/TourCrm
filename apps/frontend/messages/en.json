@@ -1,0 +1,53 @@
+{
+  "common": {
+    "welcome": "Welcome",
+    "login": "Login",
+    "logout": "Logout",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "register": "Register",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "search": "Search",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "close": "Close"
+  },
+  "auth": {
+    "loginTitle": "Sign In",
+    "loginDescription": "Enter your credentials to sign in",
+    "registerTitle": "Register",
+    "registerDescription": "Create a new account",
+    "forgotPassword": "Forgot password?",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "loginSuccess": "Login successful",
+    "loginError": "Invalid email or password",
+    "logoutSuccess": "Logout successful"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "clients": "Clients",
+    "bookings": "Bookings",
+    "hotels": "Hotels",
+    "tours": "Tours",
+    "guides": "Guides",
+    "representatives": "Representatives",
+    "finance": "Finance",
+    "reports": "Reports",
+    "settings": "Settings",
+    "profile": "Profile"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "totalClients": "Total Clients",
+    "totalBookings": "Total Bookings",
+    "totalRevenue": "Total Revenue",
+    "activeGuides": "Active Guides"
+  }
+}

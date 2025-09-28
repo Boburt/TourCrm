@@ -1,0 +1,53 @@
+{
+  "common": {
+    "welcome": "Xush kelibsiz",
+    "login": "Kirish",
+    "logout": "Chiqish",
+    "email": "Email",
+    "password": "Parol",
+    "confirmPassword": "Parolni tasdiqlang",
+    "register": "Ro'yxatdan o'tish",
+    "submit": "Yuborish",
+    "cancel": "Bekor qilish",
+    "save": "Saqlash",
+    "edit": "Tahrirlash",
+    "delete": "O'chirish",
+    "search": "Qidirish",
+    "loading": "Yuklanmoqda...",
+    "error": "Xatolik",
+    "success": "Muvaffaqiyatli",
+    "close": "Yopish"
+  },
+  "auth": {
+    "loginTitle": "Tizimga kirish",
+    "loginDescription": "Kirish uchun ma'lumotlaringizni kiriting",
+    "registerTitle": "Ro'yxatdan o'tish",
+    "registerDescription": "Yangi akkaunt yarating",
+    "forgotPassword": "Parolni unutdingizmi?",
+    "noAccount": "Akkauntingiz yo'qmi?",
+    "hasAccount": "Akkauntingiz bormi?",
+    "loginSuccess": "Tizimga muvaffaqiyatli kirdingiz",
+    "loginError": "Email yoki parol noto'g'ri",
+    "logoutSuccess": "Tizimdan muvaffaqiyatli chiqdingiz"
+  },
+  "nav": {
+    "dashboard": "Boshqaruv paneli",
+    "clients": "Mijozlar",
+    "bookings": "Bronlar",
+    "hotels": "Mehmonxonalar",
+    "tours": "Turlar",
+    "guides": "Gidlar",
+    "representatives": "Vakillar",
+    "finance": "Moliya",
+    "reports": "Hisobotlar",
+    "settings": "Sozlamalar",
+    "profile": "Profil"
+  },
+  "dashboard": {
+    "title": "Boshqaruv paneli",
+    "totalClients": "Jami mijozlar",
+    "totalBookings": "Jami bronlar",
+    "totalRevenue": "Umumiy daromad",
+    "activeGuides": "Faol gidlar"
+  }
+}

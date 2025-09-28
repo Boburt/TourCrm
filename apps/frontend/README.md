@@ -1,15 +1,50 @@
-# frontend
+# Tour CRM - Frontend
 
-To install dependencies:
+CRM система для туристической компании - Frontend приложение
+
+## Технологии
+
+- **Framework:** Next.js 15 (App Router)
+- **Language:** TypeScript (strict mode)
+- **Styling:** Tailwind CSS
+- **Package Manager:** Bun
+- **Linting:** ESLint + Prettier
+
+## Структура проекта
+
+```
+frontend/
+├── src/
+│   ├── app/          # Next.js App Router
+│   ├── components/   # React компоненты
+│   ├── lib/          # Утилиты, helpers, stores
+│   └── types/        # TypeScript типы
+├── public/           # Статические файлы
+└── ...config files
+```
+
+## Разработка
 
 ```bash
+# Установка зависимостей
 bun install
+
+# Запуск dev сервера
+bun run dev
+
+# Сборка для production
+bun run build
+
+# Запуск production сборки
+bun run start
+
+# Линтинг
+bun run lint
+
+# Форматирование кода
+bun run format
 ```
 
-To run:
+## Открыть в браузере
 
-```bash
-bun run index.ts
-```
-
-This project was created using `bun init` in bun v1.2.18. [Bun](https://bun.sh) is a fast all-in-one JavaScript runtime.
+http://localhost:3000
