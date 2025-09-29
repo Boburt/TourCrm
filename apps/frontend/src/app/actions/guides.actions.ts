@@ -11,7 +11,7 @@ import {
   type UpdateGuide,
 } from "@/lib/schemas/guide.schema";
 
-let guides: Guide[] = [...mockGuides];
+const guides: Guide[] = [...mockGuides];
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

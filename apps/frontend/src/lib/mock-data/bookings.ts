@@ -15,31 +15,69 @@ import { mockUsers } from "./users";
 
 const types: BookingType[] = ["individual", "group", "corporate", "package"];
 const statuses: BookingStatus[] = [
-  "pending", "confirmed", "checked_in", "checked_out", "cancelled", "no_show"
+  "pending",
+  "confirmed",
+  "checked_in",
+  "checked_out",
+  "cancelled",
+  "no_show",
 ];
-const paymentStatuses: PaymentStatus[] = ["unpaid", "partial", "paid", "refunded"];
-const paymentMethods: PaymentMethod[] = ["cash", "card", "bank_transfer", "online", "other"];
-const mealPlans = ["none", "breakfast", "half_board", "full_board", "all_inclusive"] as const;
-const sources = ["website", "phone", "email", "agent", "partner", "other"] as const;
+const paymentStatuses: PaymentStatus[] = [
+  "unpaid",
+  "partial",
+  "paid",
+  "refunded",
+];
+const paymentMethods: PaymentMethod[] = [
+  "cash",
+  "card",
+  "bank_transfer",
+  "online",
+  "other",
+];
+const mealPlans = [
+  "none",
+  "breakfast",
+  "half_board",
+  "full_board",
+  "all_inclusive",
+] as const;
+const sources = [
+  "website",
+  "phone",
+  "email",
+  "agent",
+  "partner",
+  "other",
+] as const;
 
 function generateGuest(isPrimary: boolean = false): Guest {
   return {
     id: faker.string.uuid(),
     firstName: faker.person.firstName(),
     lastName: faker.person.lastName(),
-    middleName: faker.datatype.boolean() ? faker.person.middleName() : undefined,
+    middleName: faker.datatype.boolean()
+      ? faker.person.middleName()
+      : undefined,
     dateOfBirth: faker.date.birthdate({ min: 1, max: 80, mode: "age" }),
-    passportNumber: faker.datatype.boolean() ? faker.string.alphanumeric(9).toUpperCase() : undefined,
+    passportNumber: faker.datatype.boolean()
+      ? faker.string.alphanumeric(9).toUpperCase()
+      : undefined,
     nationality: faker.location.country(),
-    specialRequirements: faker.datatype.boolean() ? faker.lorem.sentence() : undefined,
+    specialRequirements: faker.datatype.boolean()
+      ? faker.lorem.sentence()
+      : undefined,
     isPrimary,
   };
 }
 
 function generatePayment(maxAmount: number): BookingPayment {
+  const minAmount = 100;
+  const finalMax = Math.max(maxAmount, minAmount + 1);
+
   return {
     id: faker.string.uuid(),
-    amount: faker.number.int({ min: 100, max: maxAmount }),
+    amount: faker.number.int({ min: minAmount, max: finalMax }),
     method: faker.helpers.arrayElement(paymentMethods),
     date: faker.date.recent({ days: 30 }),
     reference: faker.string.alphanumeric(12).toUpperCase(),
@@ -50,7 +88,9 @@ function generatePayment(maxAmount: number): BookingPayment {
 export function generateBooking(): Booking {
   const client = faker.helpers.arrayElement(mockClients);
   const hotel = faker.helpers.arrayElement(mockHotels);
-  const hotelRooms = mockRooms.filter(r => r.hotelId === hotel.id && r.status === "available");
+  const hotelRooms = mockRooms.filter(
+    (r) => r.hotelId === hotel.id && r.status === "available"
+  );
 
   if (hotelRooms.length === 0) {
     throw new Error("No available rooms for booking");
@@ -89,14 +129,21 @@ export function generateBooking(): Booking {
       }))
     : [];
 
-  const extraServicesTotal = extraServices.reduce((sum, s) => sum + s.price * s.quantity, 0);
+  const extraServicesTotal = extraServices.reduce(
+    (sum, s) => sum + s.price * s.quantity,
+    0
+  );
   const subtotal = roomPrice + extraServicesTotal;
 
-  const discount = faker.datatype.boolean() ? faker.number.int({ min: 0, max: 20 }) : 0;
-  const discountType = faker.helpers.arrayElement(["percent", "fixed"] as const);
-  const discountAmount = discountType === "percent"
-    ? (subtotal * discount) / 100
-    : discount;
+  const discount = faker.datatype.boolean()
+    ? faker.number.int({ min: 0, max: 20 })
+    : 0;
+  const discountType = faker.helpers.arrayElement([
+    "percent",
+    "fixed",
+  ] as const);
+  const discountAmount =
+    discountType === "percent" ? (subtotal * discount) / 100 : discount;
 
   const totalPrice = Math.max(0, subtotal - discountAmount);
 
@@ -132,9 +179,11 @@ export function generateBooking(): Booking {
   const hasTour = faker.datatype.boolean({ probability: 0.3 });
   const tourId = hasTour ? faker.helpers.arrayElement(mockTours).id : undefined;
 
-  const agentUsers = mockUsers.filter(u => u.role === "agent" || u.role === "manager");
-  const creatorUsers = mockUsers.filter(u =>
-    u.role === "agent" || u.role === "manager" || u.role === "admin"
+  const agentUsers = mockUsers.filter(
+    (u) => u.role === "agent" || u.role === "manager"
+  );
+  const creatorUsers = mockUsers.filter(
+    (u) => u.role === "agent" || u.role === "manager" || u.role === "admin"
   );
 
   return {
@@ -161,11 +210,18 @@ export function generateBooking(): Booking {
     paidAmount,
     paymentStatus,
     payments,
-    specialRequests: faker.datatype.boolean() ? faker.lorem.paragraph() : undefined,
+    specialRequests: faker.datatype.boolean()
+      ? faker.lorem.paragraph()
+      : undefined,
     mealPlan: faker.helpers.arrayElement(mealPlans),
-    cancellationReason: status === "cancelled" ? faker.lorem.sentence() : undefined,
-    cancelledAt: status === "cancelled" ? faker.date.recent({ days: 10 }) : undefined,
-    cancelledBy: status === "cancelled" ? faker.helpers.arrayElement(agentUsers).id : undefined,
+    cancellationReason:
+      status === "cancelled" ? faker.lorem.sentence() : undefined,
+    cancelledAt:
+      status === "cancelled" ? faker.date.recent({ days: 10 }) : undefined,
+    cancelledBy:
+      status === "cancelled"
+        ? faker.helpers.arrayElement(agentUsers).id
+        : undefined,
     notes: faker.datatype.boolean() ? faker.lorem.paragraph() : undefined,
     source: faker.helpers.arrayElement(sources),
     assignedAgent: faker.helpers.arrayElement(agentUsers).id,

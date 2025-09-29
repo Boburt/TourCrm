@@ -2,6 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import { useTypedTranslations } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -24,6 +25,9 @@ export function RegisterForm({
   onSubmit,
   isLoading = false,
 }: RegisterFormProps) {
+  const authT = useTypedTranslations('auth');
+  const commonT = useTypedTranslations('common');
+
   const form = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
@@ -42,11 +46,11 @@ export function RegisterForm({
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Имя</FormLabel>
+              <FormLabel>{commonT('name')}</FormLabel>
               <FormControl>
                 <Input
                   type="text"
-                  placeholder="Иван Иванов"
+                  placeholder={authT('fullNamePlaceholder')}
                   disabled={isLoading}
                   {...field}
                 />
@@ -61,7 +65,7 @@ export function RegisterForm({
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>{commonT('email')}</FormLabel>
               <FormControl>
                 <Input
                   type="email"
@@ -80,7 +84,7 @@ export function RegisterForm({
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Пароль</FormLabel>
+              <FormLabel>{commonT('password')}</FormLabel>
               <FormControl>
                 <Input
                   type="password"
@@ -90,8 +94,7 @@ export function RegisterForm({
                 />
               </FormControl>
               <FormDescription>
-                Минимум 6 символов, должен содержать заглавную букву, строчную
-                букву и цифру
+                {authT('passwordRequirements')}
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -103,7 +106,7 @@ export function RegisterForm({
           name="confirmPassword"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Подтверждение пароля</FormLabel>
+              <FormLabel>{commonT('confirmPassword')}</FormLabel>
               <FormControl>
                 <Input
                   type="password"
@@ -118,7 +121,7 @@ export function RegisterForm({
         />
 
         <Button type="submit" className="w-full" disabled={isLoading}>
-          {isLoading ? "Регистрация..." : "Зарегистрироваться"}
+          {isLoading ? authT('registering') : commonT('register')}
         </Button>
       </form>
     </Form>

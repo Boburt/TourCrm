@@ -1,21 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-
-export type UserRole =
-  | "Admin"
-  | "Agent"
-  | "Manager"
-  | "Representative"
-  | "Guide"
-  | "Finance";
-
-export interface User {
-  id: string;
-  email: string;
-  name: string;
-  role: UserRole;
-  avatar?: string;
-}
+import type { User } from "../schemas/user.schema";
 
 interface AuthState {
   currentUser: User | null;

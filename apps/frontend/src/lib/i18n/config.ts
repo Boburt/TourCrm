@@ -1,10 +1,10 @@
-export const locales = ['ru', 'en', 'uz'] as const;
+export const locales = ["ru", "en", "uz"] as const;
 export type Locale = (typeof locales)[number];
 
-export const defaultLocale: Locale = 'ru';
+export const defaultLocale: Locale = "ru";
 
 export const localeNames: Record<Locale, string> = {
-  ru: 'Русский',
-  en: 'English',
+  ru: "Русский",
+  en: "English",
   uz: "O'zbek",
 };

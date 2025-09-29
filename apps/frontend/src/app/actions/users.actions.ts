@@ -11,7 +11,7 @@ import {
   type UpdateUser,
 } from "@/lib/schemas/user.schema";
 
-let users: User[] = [...mockUsers];
+const users: User[] = [...mockUsers];
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

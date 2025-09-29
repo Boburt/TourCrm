@@ -7,19 +7,49 @@ import {
 } from "../schemas/client.schema";
 import { mockUsers } from "./users";
 
-const segments: ClientSegment[] = ["vip", "regular", "budget", "corporate", "family"];
+const segments: ClientSegment[] = [
+  "vip",
+  "regular",
+  "budget",
+  "corporate",
+  "family",
+];
 const statuses: ClientStatus[] = ["active", "inactive", "blocked"];
-const sources = ["website", "phone", "email", "referral", "social", "other"] as const;
+const sources = [
+  "website",
+  "phone",
+  "email",
+  "referral",
+  "social",
+  "other",
+] as const;
 const travelStyles = ["luxury", "comfort", "budget", "adventure"] as const;
 const accommodationTypes = ["hotel", "resort", "apartment", "hostel"] as const;
 
 const popularDestinations = [
-  "Paris", "London", "Dubai", "Istanbul", "Barcelona", "Rome", "Maldives",
-  "Bali", "Tokyo", "New York", "Prague", "Vienna", "Samarkand", "Bukhara"
+  "Paris",
+  "London",
+  "Dubai",
+  "Istanbul",
+  "Barcelona",
+  "Rome",
+  "Maldives",
+  "Bali",
+  "Tokyo",
+  "New York",
+  "Prague",
+  "Vienna",
+  "Samarkand",
+  "Bukhara",
 ];
 
 const dietaryRestrictions = [
-  "Vegetarian", "Vegan", "Halal", "Kosher", "Gluten-free", "Lactose-free"
+  "Vegetarian",
+  "Vegan",
+  "Halal",
+  "Kosher",
+  "Gluten-free",
+  "Lactose-free",
 ];
 
 function generateClientPreferences(): ClientPreferences {
@@ -35,7 +65,10 @@ function generateClientPreferences(): ClientPreferences {
     travelStyle: faker.helpers.arrayElement(travelStyles),
     accommodation: faker.helpers.arrayElement(accommodationTypes),
     dietaryRestrictions: faker.datatype.boolean()
-      ? faker.helpers.arrayElements(dietaryRestrictions, faker.number.int({ min: 0, max: 2 }))
+      ? faker.helpers.arrayElements(
+          dietaryRestrictions,
+          faker.number.int({ min: 0, max: 2 })
+        )
       : [],
     specialRequirements: faker.datatype.boolean()
       ? faker.lorem.sentence()
@@ -47,17 +80,22 @@ function generateClientPreferences(): ClientPreferences {
 export function generateClient(agentIds?: string[]): Client {
   const createdAt = faker.date.past({ years: 3 });
   const totalBookings = faker.number.int({ min: 0, max: 20 });
-  const totalSpent = totalBookings > 0 ? faker.number.int({ min: 500, max: 50000 }) : 0;
+  const totalSpent =
+    totalBookings > 0 ? faker.number.int({ min: 500, max: 50000 }) : 0;
   const segment = faker.helpers.arrayElement(segments);
 
   return {
     id: faker.string.uuid(),
     firstName: faker.person.firstName(),
     lastName: faker.person.lastName(),
-    middleName: faker.datatype.boolean() ? faker.person.middleName() : undefined,
+    middleName: faker.datatype.boolean()
+      ? faker.person.middleName()
+      : undefined,
     email: faker.internet.email(),
     phone: faker.phone.number(),
-    passportNumber: faker.datatype.boolean() ? faker.string.alphanumeric(9).toUpperCase() : undefined,
+    passportNumber: faker.datatype.boolean()
+      ? faker.string.alphanumeric(9).toUpperCase()
+      : undefined,
     dateOfBirth: faker.date.birthdate({ min: 18, max: 80, mode: "age" }),
     nationality: faker.location.country(),
     address: faker.location.streetAddress(true),
@@ -71,7 +109,13 @@ export function generateClient(agentIds?: string[]): Client {
     ]),
     preferences: generateClientPreferences(),
     tags: faker.helpers.arrayElements(
-      ["frequent_traveler", "early_booker", "last_minute", "family_oriented", "business"],
+      [
+        "frequent_traveler",
+        "early_booker",
+        "last_minute",
+        "family_oriented",
+        "business",
+      ],
       faker.number.int({ min: 0, max: 3 })
     ),
     notes: faker.datatype.boolean() ? faker.lorem.paragraph() : undefined,
@@ -80,17 +124,20 @@ export function generateClient(agentIds?: string[]): Client {
     totalSpent,
     source: faker.helpers.arrayElement(sources),
     referredBy: faker.datatype.boolean() ? faker.person.fullName() : undefined,
-    assignedAgent: agentIds && agentIds.length > 0
-      ? faker.helpers.arrayElement(agentIds)
-      : undefined,
+    assignedAgent:
+      agentIds && agentIds.length > 0
+        ? faker.helpers.arrayElement(agentIds)
+        : undefined,
     createdAt,
     updatedAt: faker.date.between({ from: createdAt, to: new Date() }),
   };
 }
 
 export function generateClients(count: number = 50): Client[] {
-  const agentUsers = mockUsers.filter(u => u.role === "agent" || u.role === "manager");
-  const agentIds = agentUsers.map(u => u.id);
+  const agentUsers = mockUsers.filter(
+    (u) => u.role === "agent" || u.role === "manager"
+  );
+  const agentIds = agentUsers.map((u) => u.id);
 
   const clients: Client[] = [];
 

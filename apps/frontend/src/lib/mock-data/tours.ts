@@ -1,20 +1,33 @@
 import { faker } from "../faker";
-import {
-  Tour,
-  TourStatus,
-  TourType,
-  TourPoint,
-} from "../schemas/tour.schema";
+import { Tour, TourStatus, TourType, TourPoint } from "../schemas/tour.schema";
 import { mockGuides } from "./guides";
 import { mockUsers } from "./users";
 
-const statuses: TourStatus[] = ["scheduled", "in_progress", "completed", "cancelled"];
+const statuses: TourStatus[] = [
+  "scheduled",
+  "in_progress",
+  "completed",
+  "cancelled",
+];
 const types: TourType[] = [
-  "city", "museum", "nature", "adventure", "cultural", "culinary", "shopping", "custom"
+  "city",
+  "museum",
+  "nature",
+  "adventure",
+  "cultural",
+  "culinary",
+  "shopping",
+  "custom",
 ];
 
 const difficulties = ["easy", "moderate", "difficult"] as const;
-const mealPlans = ["none", "breakfast", "half_board", "full_board", "all_inclusive"] as const;
+const mealPlans = [
+  "none",
+  "breakfast",
+  "half_board",
+  "full_board",
+  "all_inclusive",
+] as const;
 
 const popularTourNames = [
   "Historic City Walking Tour",
@@ -26,14 +39,22 @@ const popularTourNames = [
   "Sunset Desert Safari",
   "Architectural Wonders Tour",
   "Local Markets and Bazaars",
-  "Cultural Immersion Experience"
+  "Cultural Immersion Experience",
 ];
 
 const pointsOfInterest = [
-  "Registan Square", "Shah-i-Zinda", "Bibi-Khanym Mosque",
-  "Gur-e-Amir Mausoleum", "Ulugh Beg Observatory",
-  "Ark Fortress", "Bolo Hauz Mosque", "Chor Minor",
-  "Kalyan Minaret", "Local Bazaar", "Museum", "Palace"
+  "Registan Square",
+  "Shah-i-Zinda",
+  "Bibi-Khanym Mosque",
+  "Gur-e-Amir Mausoleum",
+  "Ulugh Beg Observatory",
+  "Ark Fortress",
+  "Bolo Hauz Mosque",
+  "Chor Minor",
+  "Kalyan Minaret",
+  "Local Bazaar",
+  "Museum",
+  "Palace",
 ];
 
 function generateTourPoint(order: number): TourPoint {
@@ -60,7 +81,10 @@ export function generateTour(guideIds: string[], creatorIds: string[]): Tour {
 
   const maxParticipants = faker.number.int({ min: 10, max: 30 });
   const pricePerPerson = faker.number.int({ min: 20, max: 150 });
-  const currentParticipants = faker.number.int({ min: 0, max: maxParticipants });
+  const currentParticipants = faker.number.int({
+    min: 0,
+    max: maxParticipants,
+  });
   const totalPrice = pricePerPerson * currentParticipants;
 
   const routePoints = Array.from(
@@ -95,7 +119,10 @@ export function generateTour(guideIds: string[], creatorIds: string[]): Tour {
     minParticipants: faker.number.int({ min: 1, max: 5 }),
     pricePerPerson,
     totalPrice,
-    languages: faker.helpers.arrayElements(["ru", "en", "uz"], faker.number.int({ min: 1, max: 2 })),
+    languages: faker.helpers.arrayElements(
+      ["ru", "en", "uz"],
+      faker.number.int({ min: 1, max: 2 })
+    ),
     difficulty: faker.helpers.arrayElement(difficulties),
     included: [
       "Professional guide",
@@ -103,20 +130,32 @@ export function generateTour(guideIds: string[], creatorIds: string[]): Tour {
       "Transportation",
       faker.helpers.arrayElement(["Water bottle", "Snacks", "Lunch"]),
     ],
-    notIncluded: [
-      "Personal expenses",
-      "Tips",
-      "Additional meals",
-    ],
+    notIncluded: ["Personal expenses", "Tips", "Additional meals"],
     requirements: faker.helpers.arrayElements(
-      ["Comfortable shoes", "Sun protection", "Camera", "Water bottle", "Valid ID"],
+      [
+        "Comfortable shoes",
+        "Sun protection",
+        "Camera",
+        "Water bottle",
+        "Valid ID",
+      ],
       faker.number.int({ min: 2, max: 4 })
     ),
-    transportation: faker.helpers.arrayElement(["Walking", "Bus", "Van", "Car"]),
+    transportation: faker.helpers.arrayElement([
+      "Walking",
+      "Bus",
+      "Van",
+      "Car",
+    ]),
     photos: Array.from({ length: faker.number.int({ min: 3, max: 6 }) }, () =>
-      faker.image.urlLoremFlickr({ category: "travel", width: 1200, height: 800 })
+      faker.image.urlLoremFlickr({
+        category: "travel",
+        width: 1200,
+        height: 800,
+      })
     ),
-    cancellationPolicy: "Free cancellation up to 24 hours before the tour starts.",
+    cancellationPolicy:
+      "Free cancellation up to 24 hours before the tour starts.",
     weatherDependent: faker.datatype.boolean(),
     notes: faker.datatype.boolean() ? faker.lorem.paragraph() : undefined,
     createdBy: faker.helpers.arrayElement(creatorIds),
@@ -126,9 +165,13 @@ export function generateTour(guideIds: string[], creatorIds: string[]): Tour {
 }
 
 export function generateTours(count: number = 30): Tour[] {
-  const guideIds = mockGuides.filter(g => g.status === "active").map(g => g.id);
-  const creatorUsers = mockUsers.filter(u => u.role === "agent" || u.role === "manager");
-  const creatorIds = creatorUsers.map(u => u.id);
+  const guideIds = mockGuides
+    .filter((g) => g.status === "active")
+    .map((g) => g.id);
+  const creatorUsers = mockUsers.filter(
+    (u) => u.role === "agent" || u.role === "manager"
+  );
+  const creatorIds = creatorUsers.map((u) => u.id);
 
   const tours: Tour[] = [];
 

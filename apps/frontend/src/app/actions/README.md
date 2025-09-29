@@ -35,7 +35,10 @@ actions/
 import { loginAction, logoutAction, checkAuthAction } from "@/app/actions";
 
 // Login
-const result = await loginAction({ email: "admin@example.com", password: "password" });
+const result = await loginAction({
+  email: "admin@example.com",
+  password: "password",
+});
 if (result.success) {
   const { user, token } = result.data;
 }

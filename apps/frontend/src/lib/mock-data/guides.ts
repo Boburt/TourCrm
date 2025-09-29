@@ -7,8 +7,14 @@ import {
 
 const statuses: GuideStatus[] = ["active", "inactive", "on_leave"];
 const specializations: GuideSpecialization[] = [
-  "historical", "cultural", "adventure", "nature",
-  "culinary", "city", "museum", "general"
+  "historical",
+  "cultural",
+  "adventure",
+  "nature",
+  "culinary",
+  "city",
+  "museum",
+  "general",
 ];
 
 const languages = ["ru", "en", "uz", "tr", "ar", "zh", "de", "fr", "es"];
@@ -18,25 +24,33 @@ const certifications = [
   "Historical Sites Specialist",
   "Adventure Guide License",
   "First Aid Certified",
-  "Cultural Heritage Expert"
+  "Cultural Heritage Expert",
 ];
 
 export function generateGuide(): Guide {
   const createdAt = faker.date.past({ years: 3 });
   const experience = faker.number.int({ min: 1, max: 15 });
-  const totalTours = faker.number.int({ min: experience * 10, max: experience * 50 });
+  const totalTours = faker.number.int({
+    min: experience * 10,
+    max: experience * 50,
+  });
   const rating = faker.number.float({ min: 3.5, max: 5, fractionDigits: 1 });
 
   return {
     id: faker.string.uuid(),
     firstName: faker.person.firstName(),
     lastName: faker.person.lastName(),
-    middleName: faker.datatype.boolean() ? faker.person.middleName() : undefined,
+    middleName: faker.datatype.boolean()
+      ? faker.person.middleName()
+      : undefined,
     email: faker.internet.email(),
     phone: faker.phone.number(),
     photo: faker.image.avatar(),
     dateOfBirth: faker.date.birthdate({ min: 22, max: 65, mode: "age" }),
-    languages: faker.helpers.arrayElements(languages, faker.number.int({ min: 2, max: 4 })),
+    languages: faker.helpers.arrayElements(
+      languages,
+      faker.number.int({ min: 2, max: 4 })
+    ),
     specializations: faker.helpers.arrayElements(
       specializations,
       faker.number.int({ min: 1, max: 3 })
@@ -61,7 +75,12 @@ export function generateGuide(): Guide {
     emergencyContact: {
       name: faker.person.fullName(),
       phone: faker.phone.number(),
-      relationship: faker.helpers.arrayElement(["spouse", "parent", "sibling", "friend"]),
+      relationship: faker.helpers.arrayElement([
+        "spouse",
+        "parent",
+        "sibling",
+        "friend",
+      ]),
     },
     address: faker.location.streetAddress(true),
     city: faker.location.city(),

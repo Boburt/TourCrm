@@ -69,12 +69,16 @@ export const BookingSchema = z.object({
   infants: z.number().min(0).default(0),
   guests: z.array(GuestSchema).min(1, "At least one guest is required"),
   roomPrice: z.number().min(0),
-  extraServices: z.array(z.object({
-    id: z.string().uuid(),
-    name: z.string().min(1),
-    price: z.number().min(0),
-    quantity: z.number().min(1).default(1),
-  })).default([]),
+  extraServices: z
+    .array(
+      z.object({
+        id: z.string().uuid(),
+        name: z.string().min(1),
+        price: z.number().min(0),
+        quantity: z.number().min(1).default(1),
+      })
+    )
+    .default([]),
   discount: z.number().min(0).default(0),
   discountType: z.enum(["percent", "fixed"]).default("fixed"),
   totalPrice: z.number().min(0),
@@ -82,12 +86,16 @@ export const BookingSchema = z.object({
   paymentStatus: PaymentStatusSchema.default("unpaid"),
   payments: z.array(BookingPaymentSchema).default([]),
   specialRequests: z.string().optional(),
-  mealPlan: z.enum(["none", "breakfast", "half_board", "full_board", "all_inclusive"]).default("breakfast"),
+  mealPlan: z
+    .enum(["none", "breakfast", "half_board", "full_board", "all_inclusive"])
+    .default("breakfast"),
   cancellationReason: z.string().optional(),
   cancelledAt: z.date().optional(),
   cancelledBy: z.string().optional(),
   notes: z.string().optional(),
-  source: z.enum(["website", "phone", "email", "agent", "partner", "other"]).default("agent"),
+  source: z
+    .enum(["website", "phone", "email", "agent", "partner", "other"])
+    .default("agent"),
   assignedAgent: z.string().optional(),
   createdBy: z.string(),
   createdAt: z.date().default(() => new Date()),
@@ -103,7 +111,9 @@ export const CreateBookingSchema = BookingSchema.omit({
   payments: true,
 });
 
-export const UpdateBookingSchema = BookingSchema.partial().required({ id: true });
+export const UpdateBookingSchema = BookingSchema.partial().required({
+  id: true,
+});
 
 export type Booking = z.infer<typeof BookingSchema>;
 export type BookingType = z.infer<typeof BookingTypeSchema>;

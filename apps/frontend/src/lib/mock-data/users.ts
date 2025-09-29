@@ -25,9 +25,38 @@ export function generateUser(role?: UserRole): User {
 export function generateUsers(count: number = 15): User[] {
   const users: User[] = [];
 
-  users.push(generateUser("admin"));
-  users.push(generateUser("manager"));
-  users.push(generateUser("finance"));
+  users.push({
+    id: "admin-001",
+    email: "hr.admin@company.com",
+    name: "HR Admin",
+    role: "admin",
+    avatar: faker.image.avatar(),
+    password: "password123",
+    createdAt: faker.date.past({ years: 2 }),
+    updatedAt: faker.date.recent({ days: 30 }),
+  });
+
+  users.push({
+    id: "manager-001",
+    email: "manager@company.com",
+    name: "Tour Manager",
+    role: "manager",
+    avatar: faker.image.avatar(),
+    password: "password123",
+    createdAt: faker.date.past({ years: 2 }),
+    updatedAt: faker.date.recent({ days: 30 }),
+  });
+
+  users.push({
+    id: "agent-001",
+    email: "agent@company.com",
+    name: "Sales Agent",
+    role: "agent",
+    avatar: faker.image.avatar(),
+    password: "password123",
+    createdAt: faker.date.past({ years: 2 }),
+    updatedAt: faker.date.recent({ days: 30 }),
+  });
 
   for (let i = 0; i < count - 3; i++) {
     users.push(generateUser());

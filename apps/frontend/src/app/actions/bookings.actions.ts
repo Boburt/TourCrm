@@ -11,7 +11,7 @@ import {
   type UpdateBooking,
 } from "@/lib/schemas/booking.schema";
 
-let bookings: Booking[] = [...mockBookings];
+const bookings: Booking[] = [...mockBookings];
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

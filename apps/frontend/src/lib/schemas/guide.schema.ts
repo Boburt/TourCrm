@@ -1,10 +1,6 @@
 import { z } from "zod";
 
-export const GuideStatusSchema = z.enum([
-  "active",
-  "inactive",
-  "on_leave",
-]);
+export const GuideStatusSchema = z.enum(["active", "inactive", "on_leave"]);
 
 export const GuideSpecializationSchema = z.enum([
   "historical",
@@ -26,7 +22,10 @@ export const GuideSchema = z.object({
   phone: z.string().min(5, "Phone number is required"),
   photo: z.string().url().optional(),
   dateOfBirth: z.date().optional(),
-  languages: z.array(z.string()).min(1, "At least one language is required").default(["ru"]),
+  languages: z
+    .array(z.string())
+    .min(1, "At least one language is required")
+    .default(["ru"]),
   specializations: z.array(GuideSpecializationSchema).default(["general"]),
   licenseNumber: z.string().optional(),
   certifications: z.array(z.string()).default([]),
@@ -35,17 +34,23 @@ export const GuideSchema = z.object({
   totalTours: z.number().min(0).default(0),
   bio: z.string().optional(),
   status: GuideStatusSchema.default("active"),
-  availability: z.array(z.object({
-    date: z.date(),
-    available: z.boolean(),
-  })).default([]),
+  availability: z
+    .array(
+      z.object({
+        date: z.date(),
+        available: z.boolean(),
+      })
+    )
+    .default([]),
   salary: z.number().min(0).optional(),
   commissionRate: z.number().min(0).max(100).optional(),
-  emergencyContact: z.object({
-    name: z.string(),
-    phone: z.string(),
-    relationship: z.string().optional(),
-  }).optional(),
+  emergencyContact: z
+    .object({
+      name: z.string(),
+      phone: z.string(),
+      relationship: z.string().optional(),
+    })
+    .optional(),
   address: z.string().optional(),
   city: z.string().optional(),
   country: z.string().optional(),

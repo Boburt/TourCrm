@@ -17,8 +17,8 @@ import {
   type UpdateInspection,
 } from "@/lib/schemas/representative.schema";
 
-let representatives: Representative[] = [...mockRepresentatives];
-let inspections: Inspection[] = [...mockInspections];
+const representatives: Representative[] = [...mockRepresentatives];
+const inspections: Inspection[] = [...mockInspections];
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -120,7 +120,9 @@ export async function getInspectionById(id: string) {
 
 export async function getInspectionsByRepresentative(representativeId: string) {
   await delay(250);
-  const filtered = inspections.filter((i) => i.representativeId === representativeId);
+  const filtered = inspections.filter(
+    (i) => i.representativeId === representativeId
+  );
   return { success: true, data: filtered };
 }
 

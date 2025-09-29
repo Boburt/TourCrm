@@ -11,14 +11,12 @@ export async function loginAction(credentials: LoginCredentials) {
   try {
     const validated = LoginSchema.parse(credentials);
 
-    const user = mockUsers.find(
-      (u) => u.email === validated.email
-    );
+    const user = mockUsers.find((u) => u.email === validated.email);
 
     if (!user) {
       return {
         success: false,
-        error: "Invalid email or password"
+        error: "Invalid email or password",
       };
     }
 

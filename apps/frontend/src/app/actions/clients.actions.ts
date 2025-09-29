@@ -11,7 +11,7 @@ import {
   type UpdateClient,
 } from "@/lib/schemas/client.schema";
 
-let clients: Client[] = [...mockClients];
+const clients: Client[] = [...mockClients];
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

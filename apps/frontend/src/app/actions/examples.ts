@@ -20,7 +20,7 @@ async function exampleUsage() {
     password: "password",
   });
 
-  if (loginResult.success) {
+  if (loginResult.success && loginResult.data) {
     console.log(`Logged in as: ${loginResult.data.user.name}`);
   }
 }

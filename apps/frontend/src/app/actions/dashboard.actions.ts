@@ -11,8 +11,12 @@ export async function getDashboardStats() {
   const activeClients = mockClients.filter((c) => c.status === "active").length;
 
   const totalBookings = mockBookings.length;
-  const confirmedBookings = mockBookings.filter((b) => b.status === "confirmed").length;
-  const pendingBookings = mockBookings.filter((b) => b.status === "pending").length;
+  const confirmedBookings = mockBookings.filter(
+    (b) => b.status === "confirmed"
+  ).length;
+  const pendingBookings = mockBookings.filter(
+    (b) => b.status === "pending"
+  ).length;
 
   const totalRevenue = mockBookings
     .filter((b) => b.status === "confirmed")
@@ -56,7 +60,9 @@ export async function getDashboardStats() {
   };
 }
 
-export async function getRevenueChartData(period: "week" | "month" | "year" = "month") {
+export async function getRevenueChartData(
+  period: "week" | "month" | "year" = "month"
+) {
   await delay(350);
 
   const dataPoints = period === "week" ? 7 : period === "month" ? 30 : 12;
@@ -109,7 +115,10 @@ export async function getRecentActivity(limit: number = 20) {
   await delay(300);
 
   const activities = mockBookings
-    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    .sort(
+      (a, b) =>
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    )
     .slice(0, limit)
     .map((b) => {
       const client = mockClients.find((c) => c.id === b.clientId);

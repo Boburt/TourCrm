@@ -17,8 +17,8 @@ import {
   type UpdateRoom,
 } from "@/lib/schemas/hotel.schema";
 
-let hotels: Hotel[] = [...mockHotels];
-let rooms: Room[] = [...mockRooms];
+const hotels: Hotel[] = [...mockHotels];
+const rooms: Room[] = [...mockRooms];
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -190,7 +190,11 @@ export async function deleteRoom(id: string) {
   return { success: true };
 }
 
-export async function getAvailableRooms(hotelId: string, checkIn: Date, checkOut: Date) {
+export async function getAvailableRooms(
+  hotelId: string,
+  checkIn: Date,
+  checkOut: Date
+) {
   await delay(350);
   const filtered = rooms.filter(
     (r) => r.hotelId === hotelId && r.status === "available"

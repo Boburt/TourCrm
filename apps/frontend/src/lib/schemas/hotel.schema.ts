@@ -45,44 +45,12 @@ export const HotelAddressSchema = z.object({
   region: z.string().optional(),
   country: z.string().min(1, "Country is required"),
   postalCode: z.string().optional(),
-  coordinates: z.object({
-    lat: z.number().min(-90).max(90),
-    lng: z.number().min(-180).max(180),
-  }).optional(),
-});
-
-export const RentalPeriodSchema = z.object({
-  id: z.string().uuid(),
-  startDate: z.date(),
-  endDate: z.date(),
-  pricePerNight: z.number().min(0),
-  totalPrice: z.number().min(0),
-  status: z.enum(["reserved", "confirmed", "completed", "cancelled"]).default("reserved"),
-  notes: z.string().optional(),
-});
-
-export const HotelSchema = z.object({
-  id: z.string().uuid(),
-  name: z.string().min(1, "Hotel name is required"),
-  description: z.string().optional(),
-  category: HotelCategorySchema.default("midscale"),
-  stars: z.number().min(1).max(5).optional(),
-  status: HotelStatusSchema.default("active"),
-  address: HotelAddressSchema,
-  contact: HotelContactSchema,
-  amenities: z.array(HotelAmenitySchema).default([]),
-  photos: z.array(z.string().url()).default([]),
-  totalRooms: z.number().min(0).default(0),
-  availableRooms: z.number().min(0).default(0),
-  rentalType: z.enum(["full_hotel", "block_booking", "individual_rooms"]).default("individual_rooms"),
-  checkInTime: z.string().default("14:00"),
-  checkOutTime: z.string().default("12:00"),
-  cancellationPolicy: z.string().optional(),
-  paymentTerms: z.string().optional(),
-  notes: z.string().optional(),
-  assignedRepresentative: z.string().optional(),
-  createdAt: z.date().default(() => new Date()),
-  updatedAt: z.date().default(() => new Date()),
+  coordinates: z
+    .object({
+      lat: z.number().min(-90).max(90),
+      lng: z.number().min(-180).max(180),
+    })
+    .optional(),
 });
 
 export const RoomTypeSchema = z.enum([
@@ -103,6 +71,52 @@ export const RoomStatusSchema = z.enum([
   "reserved",
 ]);
 
+export const RentalPeriodSchema = z.object({
+  id: z.string().uuid(),
+  startDate: z.date(),
+  endDate: z.date(),
+  pricePerNight: z.number().min(0),
+  totalPrice: z.number().min(0),
+  status: z
+    .enum(["reserved", "confirmed", "completed", "cancelled"])
+    .default("reserved"),
+  notes: z.string().optional(),
+});
+
+export const RoomConfigurationSchema = z.object({
+  bedCount: z.number().min(2).max(6),
+  roomCount: z.number().min(0),
+  roomType: RoomTypeSchema.optional(),
+  pricePerNight: z.number().min(0).optional(),
+});
+
+export const HotelSchema = z.object({
+  id: z.string().uuid(),
+  name: z.string().min(1, "Hotel name is required"),
+  description: z.string().optional(),
+  category: HotelCategorySchema.default("midscale"),
+  stars: z.number().min(1).max(5).optional(),
+  status: HotelStatusSchema.default("active"),
+  address: HotelAddressSchema,
+  contact: HotelContactSchema,
+  amenities: z.array(HotelAmenitySchema).default([]),
+  photos: z.array(z.string().url()).default([]),
+  totalRooms: z.number().min(0).default(0),
+  availableRooms: z.number().min(0).default(0),
+  roomConfigurations: z.array(RoomConfigurationSchema).default([]),
+  rentalType: z
+    .enum(["full_hotel", "block_booking", "individual_rooms"])
+    .default("individual_rooms"),
+  checkInTime: z.string().default("14:00"),
+  checkOutTime: z.string().default("12:00"),
+  cancellationPolicy: z.string().optional(),
+  paymentTerms: z.string().optional(),
+  notes: z.string().optional(),
+  assignedRepresentative: z.string().optional(),
+  createdAt: z.date().default(() => new Date()),
+  updatedAt: z.date().default(() => new Date()),
+});
+
 export const RoomSchema = z.object({
   id: z.string().uuid(),
   hotelId: z.string().uuid(),
@@ -112,11 +126,14 @@ export const RoomSchema = z.object({
   floor: z.number().min(0).optional(),
   capacity: z.number().min(1).default(2),
   size: z.number().min(0).optional(),
-  beds: z.object({
-    single: z.number().min(0).default(0),
-    double: z.number().min(0).default(0),
-    kingSize: z.number().min(0).default(0),
-  }).default({ single: 0, double: 1, kingSize: 0 }),
+  bedCount: z.number().min(1).max(6).default(2),
+  beds: z
+    .object({
+      single: z.number().min(0).default(0),
+      double: z.number().min(0).default(0),
+      kingSize: z.number().min(0).default(0),
+    })
+    .default({ single: 0, double: 1, kingSize: 0 }),
   amenities: z.array(z.string()).default([]),
   photos: z.array(z.string().url()).default([]),
   pricePerNight: z.number().min(0),
@@ -147,6 +164,7 @@ export const CreateRoomSchema = RoomSchema.omit({
 
 export const UpdateRoomSchema = RoomSchema.partial().required({ id: true });
 
+export type RoomConfiguration = z.infer<typeof RoomConfigurationSchema>;
 export type Hotel = z.infer<typeof HotelSchema>;
 export type HotelCategory = z.infer<typeof HotelCategorySchema>;
 export type HotelStatus = z.infer<typeof HotelStatusSchema>;

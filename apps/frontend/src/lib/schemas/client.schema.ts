@@ -8,18 +8,16 @@ export const ClientSegmentSchema = z.enum([
   "family",
 ]);
 
-export const ClientStatusSchema = z.enum([
-  "active",
-  "inactive",
-  "blocked",
-]);
+export const ClientStatusSchema = z.enum(["active", "inactive", "blocked"]);
 
 export const ClientPreferencesSchema = z.object({
   preferredDestinations: z.array(z.string()).default([]),
-  budgetRange: z.object({
-    min: z.number().min(0),
-    max: z.number().min(0),
-  }).optional(),
+  budgetRange: z
+    .object({
+      min: z.number().min(0),
+      max: z.number().min(0),
+    })
+    .optional(),
   travelStyle: z.enum(["luxury", "comfort", "budget", "adventure"]).optional(),
   accommodation: z.enum(["hotel", "resort", "apartment", "hostel"]).optional(),
   dietaryRestrictions: z.array(z.string()).default([]),
@@ -48,7 +46,9 @@ export const ClientSchema = z.object({
   loyaltyPoints: z.number().min(0).default(0),
   totalBookings: z.number().min(0).default(0),
   totalSpent: z.number().min(0).default(0),
-  source: z.enum(["website", "phone", "email", "referral", "social", "other"]).default("website"),
+  source: z
+    .enum(["website", "phone", "email", "referral", "social", "other"])
+    .default("website"),
   referredBy: z.string().optional(),
   assignedAgent: z.string().optional(),
   createdAt: z.date().default(() => new Date()),
