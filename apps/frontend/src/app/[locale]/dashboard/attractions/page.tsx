@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useTypedTranslations } from "@/lib/i18n";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AttractionsTable } from "@/components/tours/attractions-table";
@@ -19,6 +20,9 @@ import {
 } from "@/components/ui/alert-dialog";
 
 export default function AttractionsPage() {
+  const toursT = useTypedTranslations('tours');
+  const commonT = useTypedTranslations('common');
+
   const [attractions, setAttractions] = useState<Attraction[]>([]);
   const [loading, setLoading] = useState(true);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
@@ -58,10 +62,10 @@ export default function AttractionsPage() {
     const result = await deleteAttraction(attractionToDelete);
 
     if (result.success) {
-      toast.success("Attraction deleted successfully");
+      toast.success(`${commonT('delete')} ${commonT('success')}`);
       loadAttractions();
     } else {
-      toast.error(result.error || "Failed to delete attraction");
+      toast.error(result.error || `${commonT('error')}: ${commonT('delete')}`);
     }
 
     setDeleteDialogOpen(false);

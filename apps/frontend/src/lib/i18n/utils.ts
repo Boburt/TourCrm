@@ -21,7 +21,9 @@ export type TranslationNamespace =
   | 'flights'
   | 'opportunities'
   | 'leads'
-  | 'payrolls';
+  | 'payrolls'
+  | 'charts'
+  | 'toursComponents';
 
 // Type-safe translation hook with autocomplete
 export function useTypedTranslations<T extends TranslationNamespace>(namespace: T) {

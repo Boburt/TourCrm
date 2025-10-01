@@ -58,7 +58,8 @@
     "other": "Boshqalar",
     "city": "Shahar",
     "country": "Mamlakat",
-    "page": "Sahifa"
+    "page": "Sahifa",
+    "switchLanguage": "Tilni o'zgartirish"
   },
   "auth": {
     "loginTitle": "Tizimga kirish",
@@ -112,7 +113,14 @@
     "documents": "Hujjatlar",
     "help": "Yordam",
     "support": "Qo'llab-quvvatlash",
-    "feedback": "Fikr-mulohaza"
+    "feedback": "Fikr-mulohaza",
+    "salesPipeline": "Sotuv voronkasi",
+    "customers": "Mijozlar",
+    "marketing": "Marketing",
+    "products": "Mahsulotlar va xizmatlar",
+    "operations": "Operatsiyalar",
+    "analytics": "Analitika",
+    "team": "Jamoa"
   },
   "dashboard": {
     "title": "Boshqaruv paneli",

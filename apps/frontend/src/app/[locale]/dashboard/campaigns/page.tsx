@@ -68,31 +68,31 @@ export default function CampaignsPage() {
       loadCampaigns();
       loadStats();
     } catch (error) {
-      toast.error("Failed to create campaign");
+      toast.error(`${commonT('error')}: ${commonT('create')} ${campaignsT('campaign').toLowerCase()}`);
     }
   };
 
   const handleDeleteCampaign = async (campaign: EmailCampaign) => {
-    if (confirm(`Are you sure you want to delete "${campaign.name}"?`)) {
+    if (confirm(`${commonT('confirm')} ${commonT('delete')} "${campaign.name}"?`)) {
       try {
         await deleteCampaign(campaign.id);
-        toast.success("Campaign deleted successfully");
+        toast.success(campaignsT('campaignDeleted'));
         loadCampaigns();
         loadStats();
       } catch (error) {
-        toast.error("Failed to delete campaign");
+        toast.error(`${commonT('error')}: ${commonT('delete')} ${campaignsT('campaign').toLowerCase()}`);
       }
     }
   };
 
   const handleSendCampaign = async (campaign: EmailCampaign) => {
-    if (confirm(`Are you sure you want to send "${campaign.name}" now?`)) {
+    if (confirm(`${commonT('confirm')} ${campaignsT('send') || 'send'} "${campaign.name}"?`)) {
       try {
         await sendCampaign(campaign.id);
-        toast.success("Campaign is being sent");
+        toast.success(`${campaignsT('campaign')} ${campaignsT('sending')}`);
         loadCampaigns();
       } catch (error) {
-        toast.error("Failed to send campaign");
+        toast.error(`${commonT('error')}: ${campaignsT('send') || 'send'}`);
       }
     }
   };
@@ -171,7 +171,7 @@ export default function CampaignsPage() {
               <div className="relative">
                 <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
                 <Input
-                  placeholder="Search campaigns..."
+                  placeholder={`${commonT('search')} ${campaignsT('title').toLowerCase()}...`}
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="pl-8 w-[200px]"
@@ -179,7 +179,7 @@ export default function CampaignsPage() {
               </div>
               <Select value={statusFilter} onValueChange={setStatusFilter}>
                 <SelectTrigger className="w-[150px]">
-                  <SelectValue placeholder="All Status" />
+                  <SelectValue placeholder={`${commonT('status')}`} />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Status</SelectItem>
@@ -192,7 +192,7 @@ export default function CampaignsPage() {
               </Select>
               <Select value={typeFilter} onValueChange={setTypeFilter}>
                 <SelectTrigger className="w-[150px]">
-                  <SelectValue placeholder="All Types" />
+                  <SelectValue placeholder={commonT('type')} />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Types</SelectItem>

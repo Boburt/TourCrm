@@ -19,6 +19,8 @@ export interface TranslationMessages {
   loyalty: LoyaltyTranslations;
   flights: FlightsTranslations;
   opportunities: OpportunitiesTranslations;
+  charts: ChartsTranslations;
+  toursComponents: any; // Will be properly typed later
 }
 
 // Common translations interface
@@ -134,6 +136,13 @@ export interface NavigationTranslations {
   help: string;
   support: string;
   feedback: string;
+  salesPipeline: string;
+  customers: string;
+  marketing: string;
+  products: string;
+  operations: string;
+  analytics: string;
+  team: string;
 }
 
 // Dashboard translations interface
@@ -812,6 +821,19 @@ export interface OpportunitiesTranslations {
   opportunityCreated: string;
   opportunityUpdated: string;
   opportunityDeleted: string;
+}
+
+// Charts translations interface
+export interface ChartsTranslations {
+  totalVisitors: string;
+  totalVisitorsDescription: string;
+  totalVisitorsDescriptionShort: string;
+  last3Months: string;
+  last30Days: string;
+  last7Days: string;
+  visitors: string;
+  desktop: string;
+  mobile: string;
 }
 
 // Helper types for type-safe key access

@@ -42,6 +42,7 @@ import {
 
 import { NavDocuments } from "@/components/nav-documents";
 import { NavMain } from "@/components/nav-main";
+import { NavGrouped } from "@/components/nav-grouped";
 import { NavSecondary } from "@/components/nav-secondary";
 import { NavUser } from "@/components/nav-user";
 import {
@@ -65,131 +66,179 @@ function useNavigationData() {
       email: "admin@tourcrm.com",
       avatar: "/avatars/admin.jpg",
     },
-    navMain: [
+    dashboard: {
+      title: navT('dashboard'),
+      url: "/dashboard",
+      icon: LayoutDashboardIcon,
+    },
+    navGroups: [
       {
-        title: navT('dashboard'),
-        url: "/dashboard",
-        icon: LayoutDashboardIcon,
-      },
-      {
-        title: navT('tours'),
-        url: "/dashboard/tours",
-        icon: MapIcon,
-      },
-      {
-        title: navT('packages'),
-        url: "/dashboard/packages",
-        icon: PackageIcon,
-      },
-      {
-        title: navT('attractions'),
-        url: "/dashboard/attractions",
-        icon: LandmarkIcon,
-      },
-      {
-        title: navT('guides'),
-        url: "/dashboard/guides",
-        icon: UserIcon,
-      },
-      {
-        title: navT('bookings'),
-        url: "/dashboard/bookings",
-        icon: ClipboardListIcon,
-      },
-      {
-        title: navT('clients'),
-        url: "/dashboard/clients",
-        icon: UsersIcon,
-      },
-      {
-        title: navT('hotels'),
-        url: "/dashboard/hotels",
-        icon: DatabaseIcon,
-      },
-      {
-        title: navT('flights'),
-        url: "/dashboard/flights",
-        icon: PlaneIcon,
-      },
-      {
-        title: navT('representatives'),
-        url: "/dashboard/representatives",
-        icon: UsersIcon,
-      },
-      {
-        title: navT('inspections'),
-        url: "/dashboard/inspections",
-        icon: ClipboardListIcon,
-      },
-      {
-        title: navT('employees'),
-        url: "/dashboard/employees",
-        icon: UserCogIcon,
-      },
-      {
-        title: navT('payrolls'),
-        url: "/dashboard/payrolls",
-        icon: WalletIcon,
-      },
-      {
-        title: navT('balanceSheet'),
-        url: "/dashboard/balance-sheet",
-        icon: ScaleIcon,
-      },
-      {
-        title: navT('expenses'),
-        url: "/dashboard/expenses",
-        icon: ReceiptIcon,
-      },
-      {
-        title: navT('futureCosts'),
-        url: "/dashboard/future-costs",
-        icon: DollarSignIcon,
-      },
-      {
-        title: navT('cashFlow'),
-        url: "/dashboard/cash-flow",
+        title: navT('salesPipeline'),
         icon: TrendingUpIcon,
+        items: [
+          {
+            title: navT('leads'),
+            url: "/dashboard/leads",
+            icon: UserPlusIcon,
+          },
+          {
+            title: navT('opportunities'),
+            url: "/dashboard/opportunities",
+            icon: TargetIcon,
+          },
+          {
+            title: navT('pipeline'),
+            url: "/dashboard/pipeline",
+            icon: LayersIcon,
+          },
+          {
+            title: navT('forecast'),
+            url: "/dashboard/forecast",
+            icon: ChartBarIcon,
+          },
+        ],
       },
       {
-        title: navT('kpi'),
-        url: "/dashboard/kpi",
-        icon: ActivityIcon,
+        title: navT('customers'),
+        icon: UsersIcon,
+        items: [
+          {
+            title: navT('clients'),
+            url: "/dashboard/clients",
+            icon: UsersIcon,
+          },
+          {
+            title: navT('representatives'),
+            url: "/dashboard/representatives",
+            icon: UsersIcon,
+          },
+        ],
       },
       {
-        title: navT('expenseForecast'),
-        url: "/dashboard/expense-forecast",
-        icon: BrainIcon,
-      },
-      {
-        title: navT('campaigns'),
-        url: "/dashboard/campaigns",
+        title: navT('marketing'),
         icon: MailIcon,
+        items: [
+          {
+            title: navT('campaigns'),
+            url: "/dashboard/campaigns",
+            icon: MailIcon,
+          },
+          {
+            title: navT('loyalty'),
+            url: "/dashboard/loyalty",
+            icon: TrophyIcon,
+          },
+        ],
       },
       {
-        title: navT('loyalty'),
-        url: "/dashboard/loyalty",
-        icon: TrophyIcon,
+        title: navT('products'),
+        icon: PackageIcon,
+        items: [
+          {
+            title: navT('tours'),
+            url: "/dashboard/tours",
+            icon: MapIcon,
+          },
+          {
+            title: navT('packages'),
+            url: "/dashboard/packages",
+            icon: PackageIcon,
+          },
+          {
+            title: navT('attractions'),
+            url: "/dashboard/attractions",
+            icon: LandmarkIcon,
+          },
+          {
+            title: navT('hotels'),
+            url: "/dashboard/hotels",
+            icon: DatabaseIcon,
+          },
+        ],
       },
       {
-        title: navT('leads'),
-        url: "/dashboard/leads",
-        icon: UserPlusIcon,
+        title: navT('operations'),
+        icon: ClipboardListIcon,
+        items: [
+          {
+            title: navT('bookings'),
+            url: "/dashboard/bookings",
+            icon: ClipboardListIcon,
+          },
+          {
+            title: navT('flights'),
+            url: "/dashboard/flights",
+            icon: PlaneIcon,
+          },
+          {
+            title: navT('guides'),
+            url: "/dashboard/guides",
+            icon: UserIcon,
+          },
+          {
+            title: navT('inspections'),
+            url: "/dashboard/inspections",
+            icon: ClipboardListIcon,
+          },
+        ],
       },
       {
-        title: navT('opportunities'),
-        url: "/dashboard/opportunities",
-        icon: TargetIcon,
+        title: navT('finance'),
+        icon: DollarSignIcon,
+        items: [
+          {
+            title: navT('balanceSheet'),
+            url: "/dashboard/balance-sheet",
+            icon: ScaleIcon,
+          },
+          {
+            title: navT('cashFlow'),
+            url: "/dashboard/cash-flow",
+            icon: TrendingUpIcon,
+          },
+          {
+            title: navT('expenses'),
+            url: "/dashboard/finance/expenses",
+            icon: ReceiptIcon,
+          },
+          {
+            title: navT('futureCosts'),
+            url: "/dashboard/future-costs",
+            icon: DollarSignIcon,
+          },
+        ],
       },
       {
-        title: navT('pipeline'),
-        url: "/dashboard/pipeline",
-        icon: LayersIcon,
+        title: navT('analytics'),
+        icon: ActivityIcon,
+        items: [
+          {
+            title: navT('kpi'),
+            url: "/dashboard/kpi",
+            icon: ActivityIcon,
+          },
+          {
+            title: navT('expenseForecast'),
+            url: "/dashboard/expense-forecast",
+            icon: BrainIcon,
+          },
+        ],
       },
       {
-        title: navT('forecast'),
-        url: "/dashboard/forecast",
-        icon: ChartBarIcon,
+        title: navT('team'),
+        icon: UserCogIcon,
+        items: [
+          {
+            title: navT('employees'),
+            url: "/dashboard/employees",
+            icon: UserCogIcon,
+          },
+          {
+            title: navT('payrolls'),
+            url: "/dashboard/payrolls",
+            icon: WalletIcon,
+          },
+        ],
       },
     ],
     navSecondary: [
@@ -245,7 +294,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <NavMain items={data.navMain} />
+        <NavMain items={[data.dashboard]} />
+        <NavGrouped groups={data.navGroups} />
         <NavDocuments items={data.documents} />
         <NavSecondary items={data.navSecondary} className="mt-auto" />
       </SidebarContent>

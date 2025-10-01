@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Plus, Search, Filter, Download, Upload } from "lucide-react";
+import { useTypedTranslations } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -42,6 +43,9 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 
 export default function LeadsPage() {
+  const leadsT = useTypedTranslations('leads');
+  const commonT = useTypedTranslations('common');
+
   const [leads, setLeads] = useState<Lead[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
@@ -72,7 +76,7 @@ export default function LeadsPage() {
       setLeads(result.leads);
       setTotalPages(result.totalPages);
     } catch (error) {
-      toast.error("Failed to load leads");
+      toast.error(`${commonT('error')}: ${leadsT('title').toLowerCase()}`);
     } finally {
       setLoading(false);
     }
@@ -83,19 +87,19 @@ export default function LeadsPage() {
       const statistics = await getLeadStatistics();
       setStats(statistics);
     } catch (error) {
-      console.error("Failed to load statistics:", error);
+      console.error(`${commonT('error')}:`, error);
     }
   };
 
   const handleCreateLead = async (data: CreateLead) => {
     try {
       await createLead(data);
-      toast.success("Lead created successfully");
+      toast.success(leadsT('leadCreated'));
       setIsCreateDialogOpen(false);
       loadLeads();
       loadStatistics();
     } catch (error) {
-      toast.error("Failed to create lead");
+      toast.error(leadsT('leadCreated').replace(leadsT('title'), commonT('error')));
     }
   };
 
@@ -103,34 +107,34 @@ export default function LeadsPage() {
     if (!selectedLead) return;
     try {
       await updateLead(selectedLead.id, data);
-      toast.success("Lead updated successfully");
+      toast.success(leadsT('leadUpdated'));
       setIsEditDialogOpen(false);
       setSelectedLead(null);
       loadLeads();
       loadStatistics();
     } catch (error) {
-      toast.error("Failed to update lead");
+      toast.error(`${commonT('error')}: ${commonT('update')}`);
     }
   };
 
   const handleDeleteLead = async (id: string) => {
-    if (confirm("Are you sure you want to delete this lead?")) {
+    if (confirm(`${commonT('confirm')} ${commonT('delete')} ${leadsT('lead').toLowerCase()}?`)) {
       try {
         await deleteLead(id);
-        toast.success("Lead deleted successfully");
+        toast.success(leadsT('leadDeleted'));
         loadLeads();
         loadStatistics();
       } catch (error) {
-        toast.error("Failed to delete lead");
+        toast.error(`${commonT('error')}: ${commonT('delete')}`);
       }
     }
   };
 
   const handleConvertLead = async (lead: Lead) => {
-    const name = prompt("Enter opportunity name:");
+    const name = prompt(`${commonT('name')}:`);
     if (!name) return;
 
-    const amount = prompt("Enter opportunity amount:");
+    const amount = prompt(`${commonT('amount')}:`);
     if (!amount || isNaN(Number(amount))) return;
 
     try {
@@ -141,14 +145,14 @@ export default function LeadsPage() {
       });
 
       if (result.success) {
-        toast.success("Lead converted to opportunity successfully");
+        toast.success(leadsT('leadConverted'));
         loadLeads();
         loadStatistics();
       } else {
-        toast.error(result.error || "Failed to convert lead");
+        toast.error(result.error || `${commonT('error')}: ${leadsT('convertLead')}`);
       }
     } catch (error) {
-      toast.error("Failed to convert lead");
+      toast.error(`${commonT('error')}: ${leadsT('convertLead')}`);
     }
   };
 
@@ -235,7 +239,7 @@ export default function LeadsPage() {
               <div className="relative">
                 <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
                 <Input
-                  placeholder="Search leads..."
+                  placeholder={`${commonT('search')} ${leadsT('title').toLowerCase()}...`}
                   className="pl-8 w-[200px]"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
@@ -246,7 +250,7 @@ export default function LeadsPage() {
                 onValueChange={(value) => setStatusFilter(value as any)}
               >
                 <SelectTrigger className="w-[150px]">
-                  <SelectValue placeholder="Status" />
+                  <SelectValue placeholder={commonT('status')} />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Status</SelectItem>
@@ -263,7 +267,7 @@ export default function LeadsPage() {
                 onValueChange={setSourceFilter}
               >
                 <SelectTrigger className="w-[150px]">
-                  <SelectValue placeholder="Source" />
+                  <SelectValue placeholder={leadsT('source')} />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Sources</SelectItem>

@@ -5,15 +5,17 @@ import {
   getDashboardStats,
   getRecentActivity,
 } from "@/app/actions/dashboard.actions";
+import { getTranslations } from "next-intl/server";
 
 import data from "./data.json";
 
 export default async function DashboardPage() {
   const statsResponse = await getDashboardStats();
   const activityResponse = await getRecentActivity();
+  const t = await getTranslations('common');
 
   if (!statsResponse.success || !activityResponse.success) {
-    return <div>Error loading dashboard data</div>;
+    return <div>{t('error')} loading dashboard data</div>;
   }
 
   return (

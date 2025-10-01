@@ -123,7 +123,7 @@ const chartData = [
 export function ChartAreaInteractive() {
   const isMobile = useIsMobile();
   const [timeRange, setTimeRange] = React.useState("30d");
-  const chartsT = useTypedTranslations('common');
+  const chartsT = useTypedTranslations('charts');
 
   const chartConfig = {
     visitors: {

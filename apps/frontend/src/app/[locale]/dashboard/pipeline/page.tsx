@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { useTypedTranslations } from "@/lib/i18n";
 import { Plus, Filter, TrendingUp, DollarSign } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -30,6 +31,9 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 
 export default function PipelinePage() {
+  const opportunitiesT = useTypedTranslations('opportunities');
+  const commonT = useTypedTranslations('common');
+
   const [opportunities, setOpportunities] = useState<Opportunity[]>([]);
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState<any>(null);
@@ -49,7 +53,7 @@ export default function PipelinePage() {
       });
       setOpportunities(result.opportunities);
     } catch (error) {
-      toast.error("Failed to load opportunities");
+      toast.error(`${commonT('error')}: ${opportunitiesT('title').toLowerCase()}`);
     } finally {
       setLoading(false);
     }
@@ -60,7 +64,7 @@ export default function PipelinePage() {
       const statistics = await getOpportunityStatistics();
       setStats(statistics);
     } catch (error) {
-      console.error("Failed to load statistics:", error);
+      console.error(`${commonT('error')}:`, error);
     }
   };
 
@@ -79,7 +83,7 @@ export default function PipelinePage() {
 
     try {
       await moveOpportunityStage(opportunityId, newStage);
-      toast.success("Opportunity moved successfully");
+      toast.success(`${opportunitiesT('opportunity')} ${commonT('update')}`);
       // Only reload statistics, opportunities are already updated
       loadStatistics();
     } catch (error) {
@@ -89,12 +93,12 @@ export default function PipelinePage() {
         limit: 100,
       });
       setOpportunities(result.opportunities);
-      toast.error("Failed to move opportunity");
+      toast.error(`${commonT('error')}: ${commonT('update')}`);
     }
   }, [assigneeFilter]);
 
   const handleDeleteOpportunity = useCallback(async (id: string) => {
-    if (confirm("Are you sure you want to delete this opportunity?")) {
+    if (confirm(`${commonT('confirm')} ${commonT('delete')} ${opportunitiesT('opportunity').toLowerCase()}?`)) {
       // Optimistic update - remove from state immediately
       const originalOpportunities = opportunities;
       setOpportunities(prevOpportunities =>
@@ -103,13 +107,13 @@ export default function PipelinePage() {
 
       try {
         await deleteOpportunity(id);
-        toast.success("Opportunity deleted successfully");
+        toast.success(opportunitiesT('opportunityDeleted'));
         // Only reload statistics, opportunities are already updated
         loadStatistics();
       } catch (error) {
         // Revert optimistic update on error
         setOpportunities(originalOpportunities);
-        toast.error("Failed to delete opportunity");
+        toast.error(`${commonT('error')}: ${commonT('delete')}`);
       }
     }
   }, [opportunities]);

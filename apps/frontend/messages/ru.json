@@ -58,7 +58,8 @@
     "other": "Другое",
     "city": "Город",
     "country": "Страна",
-    "page": "Страница"
+    "page": "Страница",
+    "switchLanguage": "Переключить язык"
   },
   "auth": {
     "loginTitle": "Вход в систему",
@@ -112,7 +113,14 @@
     "documents": "Документы",
     "help": "Помощь",
     "support": "Поддержка",
-    "feedback": "Обратная связь"
+    "feedback": "Обратная связь",
+    "salesPipeline": "Воронка продаж",
+    "customers": "Клиенты",
+    "marketing": "Маркетинг",
+    "products": "Продукты и услуги",
+    "operations": "Операции",
+    "analytics": "Аналитика",
+    "team": "Команда"
   },
   "dashboard": {
     "title": "Панель управления",

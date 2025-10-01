@@ -58,7 +58,8 @@
     "other": "Other",
     "city": "City",
     "country": "Country",
-    "page": "Page"
+    "page": "Page",
+    "switchLanguage": "Switch language"
   },
   "auth": {
     "loginTitle": "Sign In",
@@ -112,7 +113,14 @@
     "documents": "Documents",
     "help": "Help",
     "support": "Support",
-    "feedback": "Feedback"
+    "feedback": "Feedback",
+    "salesPipeline": "Sales Pipeline",
+    "customers": "Customers",
+    "marketing": "Marketing",
+    "products": "Products & Services",
+    "operations": "Operations",
+    "analytics": "Analytics",
+    "team": "Team"
   },
   "dashboard": {
     "title": "Dashboard",

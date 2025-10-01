@@ -15,6 +15,7 @@ import {
   YAxis
 } from 'recharts'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { useTypedTranslations } from '@/lib/i18n'
 import type { CashFlow } from '@/lib/schemas/future-cost.schema'
 
 interface CashFlowChartProps {
@@ -23,6 +24,8 @@ interface CashFlowChartProps {
 }
 
 export function CashFlowChart({ data, height = 400 }: CashFlowChartProps) {
+  const financeT = useTypedTranslations('finance')
+
   const formatValue = (value: number) => {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
@@ -51,8 +54,8 @@ export function CashFlowChart({ data, height = 400 }: CashFlowChartProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Cash Flow Analysis</CardTitle>
-        <CardDescription>Monthly income vs expenses with net flow</CardDescription>
+        <CardTitle>{financeT('cashFlow')} {financeT('budgetAnalysis')}</CardTitle>
+        <CardDescription>Monthly {financeT('income').toLowerCase()} vs {financeT('expenses').toLowerCase()} with net flow</CardDescription>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={height}>
@@ -77,7 +80,7 @@ export function CashFlowChart({ data, height = 400 }: CashFlowChartProps) {
               strokeWidth={2}
               dot={{ r: 4 }}
               activeDot={{ r: 6 }}
-              name="Income"
+              name={financeT('income')}
             />
             <Line
               type="monotone"
@@ -86,7 +89,7 @@ export function CashFlowChart({ data, height = 400 }: CashFlowChartProps) {
               strokeWidth={2}
               dot={{ r: 4 }}
               activeDot={{ r: 6 }}
-              name="Expenses"
+              name={financeT('expenses')}
             />
             <Line
               type="monotone"
@@ -106,6 +109,8 @@ export function CashFlowChart({ data, height = 400 }: CashFlowChartProps) {
 }
 
 export function CashFlowBarChart({ data, height = 400 }: CashFlowChartProps) {
+  const financeT = useTypedTranslations('finance')
+
   const formatValue = (value: number) => {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
@@ -118,8 +123,8 @@ export function CashFlowBarChart({ data, height = 400 }: CashFlowChartProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Cash Flow Comparison</CardTitle>
-        <CardDescription>Income and expenses side by side</CardDescription>
+        <CardTitle>{financeT('cashFlow')} Comparison</CardTitle>
+        <CardDescription>{financeT('income')} and {financeT('expenses').toLowerCase()} side by side</CardDescription>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={height}>
@@ -137,8 +142,8 @@ export function CashFlowBarChart({ data, height = 400 }: CashFlowChartProps) {
             />
             <Tooltip />
             <Legend />
-            <Bar dataKey="income" fill="#10b981" name="Income" />
-            <Bar dataKey="expenses" fill="#ef4444" name="Expenses" />
+            <Bar dataKey="income" fill="#10b981" name={financeT('income')} />
+            <Bar dataKey="expenses" fill="#ef4444" name={financeT('expenses')} />
           </BarChart>
         </ResponsiveContainer>
       </CardContent>
@@ -147,6 +152,8 @@ export function CashFlowBarChart({ data, height = 400 }: CashFlowChartProps) {
 }
 
 export function CumulativeCashFlowChart({ data, height = 400 }: CashFlowChartProps) {
+  const financeT = useTypedTranslations('finance')
+
   const formatValue = (value: number) => {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
@@ -159,8 +166,8 @@ export function CumulativeCashFlowChart({ data, height = 400 }: CashFlowChartPro
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Cumulative Cash Flow</CardTitle>
-        <CardDescription>Running total of cash flow over time</CardDescription>
+        <CardTitle>Cumulative {financeT('cashFlow')}</CardTitle>
+        <CardDescription>Running total of {financeT('cashFlow').toLowerCase()} over time</CardDescription>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={height}>
