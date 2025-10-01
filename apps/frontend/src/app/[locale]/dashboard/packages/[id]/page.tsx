@@ -6,14 +6,15 @@ import { getPackageById } from "@/app/actions";
 import { PackageDetails } from "@/components/packages/package-details";
 
 interface PackagePageProps {
-  params: {
+  params: Promise<{
     id: string;
     locale: string;
-  };
+  }>;
 }
 
 export default async function PackagePage({ params }: PackagePageProps) {
-  const result = await getPackageById(params.id);
+  const { id } = await params;
+  const result = await getPackageById(id);
 
   if (!result.success || !result.data) {
     notFound();

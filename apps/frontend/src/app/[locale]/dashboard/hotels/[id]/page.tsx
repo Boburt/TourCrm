@@ -45,11 +45,11 @@ export default function HotelDetailsPage() {
       getRoomsByHotel(hotelId),
     ]);
 
-    if (hotelResult.success) {
+    if (hotelResult.success && hotelResult.data) {
       setHotel(hotelResult.data);
     }
 
-    if (roomsResult.success) {
+    if (roomsResult.success && roomsResult.data) {
       setRooms(roomsResult.data);
     }
 

@@ -53,7 +53,7 @@ export function CreateClientDialog({
   const t = useTranslations("clients");
   const tCommon = useTranslations("common");
 
-  const form = useForm<CreateClient>({
+  const form = useForm({
     resolver: zodResolver(CreateClientSchema),
     defaultValues: {
       firstName: "",
@@ -74,7 +74,7 @@ export function CreateClientDialog({
     },
   });
 
-  const onSubmit = async (data: CreateClient) => {
+  const onSubmit = async (data: any) => {
     setIsLoading(true);
     try {
       const result = await createClient(data);

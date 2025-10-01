@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { ColumnDef } from '@tanstack/react-table'
-import { DataTable } from '@/components/data-table'
+import { TranslatedDataTable } from '@/components/ui/translated-data-table'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import {
@@ -157,5 +157,5 @@ export function FutureCostsTable({ costs, onEdit, onRefresh }: FutureCostsTableP
     }
   ]
 
-  return <DataTable columns={columns} data={costs} />
+  return <TranslatedDataTable columns={columns} data={costs} />
 }

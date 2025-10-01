@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Payroll } from "@/lib/schemas/payroll.schema";
-import { DataTable } from "@/components/data-table";
+import { TranslatedDataTable } from "@/components/ui/translated-data-table";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -43,7 +43,7 @@ interface PayrollListProps {
 const statusColors = {
   draft: "secondary",
   approved: "default",
-  paid: "success",
+  paid: "default",
   cancelled: "destructive",
 } as const;
 
@@ -265,12 +265,12 @@ export function PayrollList({
   ];
 
   return (
-    <DataTable
+    <TranslatedDataTable
       columns={columns}
       data={payrolls}
-      isLoading={isLoading}
       searchKey="employeeName"
       searchPlaceholder={payrollsT('searchByEmployee')}
+      namespace="payrolls"
     />
   );
 }

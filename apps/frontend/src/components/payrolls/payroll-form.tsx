@@ -83,7 +83,7 @@ export function PayrollForm({
   const currentYear = currentDate.getFullYear();
   const currentMonth = currentDate.getMonth() + 1;
 
-  const form = useForm<CreatePayroll>({
+  const form = useForm({
     resolver: zodResolver(createPayrollSchema),
     defaultValues: payroll || {
       employeeId: "",

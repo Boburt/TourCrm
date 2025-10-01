@@ -25,12 +25,30 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { CreateFlightSchema, Flight } from "@/lib/schemas/package.schema";
+// Using a custom type for package flights (different from the main Flight schema)
+export type PackageFlight = {
+  id: string;
+  flightNumber: string;
+  airline: string;
+  departureAirport: string;
+  arrivalAirport: string;
+  departureCity: string;
+  arrivalCity: string;
+  departureDate: Date;
+  departureTime: string;
+  arrivalDate: Date;
+  arrivalTime: string;
+  duration: string;
+  flightClass: string;
+  price: number;
+  baggage: string;
+  notes?: string;
+};
 import { useTypedTranslations } from "@/lib/i18n";
 
 interface FlightInputFormProps {
-  flights: Flight[];
-  onFlightsChange: (flights: Flight[]) => void;
+  flights: PackageFlight[];
+  onFlightsChange: (flights: PackageFlight[]) => void;
 }
 
 const flightFormSchema = z.object({
@@ -98,7 +116,7 @@ export function FlightInputForm({
       values.arrivalTime
     );
 
-    const newFlight: Flight = {
+    const newFlight: PackageFlight = {
       id: crypto.randomUUID(),
       flightNumber: values.flightNumber,
       airline: values.airline,
@@ -110,10 +128,10 @@ export function FlightInputForm({
       departureTime: values.departureTime,
       arrivalDate: new Date(values.arrivalDate),
       arrivalTime: values.arrivalTime,
-      duration,
+      duration: `${duration}h`,
       flightClass: values.flightClass,
       price: values.price,
-      baggage: values.baggage,
+      baggage: values.baggage || "",
       notes: values.notes,
     };
 

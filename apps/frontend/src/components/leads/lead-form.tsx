@@ -74,7 +74,7 @@ export function LeadForm({ lead, onSubmit, onCancel }: LeadFormProps) {
     lead?.interests || []
   );
 
-  const form = useForm<CreateLead>({
+  const form = useForm({
     resolver: zodResolver(CreateLeadSchema),
     defaultValues: lead
       ? {

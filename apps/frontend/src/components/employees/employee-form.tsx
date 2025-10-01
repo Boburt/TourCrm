@@ -73,7 +73,7 @@ export function EmployeeForm({
     { value: "on_leave", label: employeesT('onLeave') },
     { value: "terminated", label: employeesT('terminated') },
   ];
-  const form = useForm<CreateEmployee>({
+  const form = useForm({
     resolver: zodResolver(createEmployeeSchema),
     defaultValues: employee || {
       firstName: "",

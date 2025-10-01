@@ -54,7 +54,7 @@ export default function EditClientPage() {
     const loadClient = async () => {
       setIsFetching(true);
       const result = await getClientById(params.id as string);
-      if (result.success) {
+      if (result.success && result.data) {
         form.reset({
           id: result.data.id,
           firstName: result.data.firstName,

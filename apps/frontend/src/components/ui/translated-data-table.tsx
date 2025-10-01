@@ -38,7 +38,7 @@ interface TranslatedDataTableProps<TData, TValue> {
   searchKey?: string;
   searchPlaceholder?: string;
   emptyMessage?: string;
-  namespace?: 'common' | 'clients' | 'bookings' | 'tours' | 'employees';
+  namespace?: 'common' | 'clients' | 'bookings' | 'tours' | 'employees' | 'payrolls';
   className?: string;
 }
 

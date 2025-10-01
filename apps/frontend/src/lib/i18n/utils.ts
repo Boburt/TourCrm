@@ -19,7 +19,9 @@ export type TranslationNamespace =
   | 'employees'
   | 'loyalty'
   | 'flights'
-  | 'opportunities';
+  | 'opportunities'
+  | 'leads'
+  | 'payrolls';
 
 // Type-safe translation hook with autocomplete
 export function useTypedTranslations<T extends TranslationNamespace>(namespace: T) {
@@ -41,6 +43,7 @@ export function createSafeTranslator<T extends TranslationNamespace>(
 
   return function safeTranslate(key: string, values?: Record<string, any>): string {
     try {
+      // @ts-ignore - type mismatch with next-intl generics
       return t(key as any, values);
     } catch (error) {
       if (options?.warnMissing && process.env.NODE_ENV === 'development') {
@@ -50,6 +53,7 @@ export function createSafeTranslator<T extends TranslationNamespace>(
       // Try fallback namespace
       if (fallbackT) {
         try {
+          // @ts-ignore - type mismatch with next-intl generics
           return fallbackT(key as any, values);
         } catch (fallbackError) {
           // Fallback failed too
@@ -314,10 +318,12 @@ export const formTranslations = {
   },
 
   minLength: (t: ReturnType<typeof useTranslations>, min: number, field?: string) => {
+    // @ts-ignore - type mismatch with next-intl generics
     return t('validation.minLength', { min, field });
   },
 
   maxLength: (t: ReturnType<typeof useTranslations>, max: number, field?: string) => {
+    // @ts-ignore - type mismatch with next-intl generics
     return t('validation.maxLength', { max, field });
   },
 

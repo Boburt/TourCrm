@@ -46,7 +46,7 @@ export default function ClientDetailPage() {
     const loadClient = async () => {
       setIsLoading(true);
       const result = await getClientById(params.id as string);
-      if (result.success) {
+      if (result.success && result.data) {
         setClient(result.data);
       } else {
         toast.error("Client not found");

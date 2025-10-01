@@ -51,11 +51,11 @@ export function CampaignList({
   const campaignsT = useTypedTranslations('campaigns');
   const commonT = useTypedTranslations('common');
 
-  const statusConfig: Record<string, { label: string; variant: "default" | "secondary" | "destructive" | "outline" | "success" }> = {
+  const statusConfig: Record<string, { label: string; variant: "default" | "secondary" | "destructive" | "outline" }> = {
     [CampaignStatus.DRAFT]: { label: commonT('draft'), variant: "secondary" },
     [CampaignStatus.SCHEDULED]: { label: campaignsT('scheduled'), variant: "outline" },
     [CampaignStatus.SENDING]: { label: campaignsT('sending'), variant: "default" },
-    [CampaignStatus.SENT]: { label: campaignsT('sent'), variant: "success" },
+    [CampaignStatus.SENT]: { label: campaignsT('sent'), variant: "default" },
     [CampaignStatus.PAUSED]: { label: campaignsT('paused'), variant: "destructive" },
     [CampaignStatus.CANCELLED]: { label: commonT('cancelled'), variant: "destructive" }
   };

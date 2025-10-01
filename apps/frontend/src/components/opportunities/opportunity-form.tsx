@@ -69,7 +69,7 @@ export function OpportunityForm({
   const commonT = useTypedTranslations('common');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const form = useForm<CreateOpportunity>({
+  const form = useForm({
     resolver: zodResolver(CreateOpportunitySchema),
     defaultValues: opportunity
       ? {

@@ -112,7 +112,7 @@ function generateOpportunity(index: number): Opportunity {
     clientId: client?.id,
     client: client ? {
       id: client.id,
-      name: client.name,
+      name: `${client.firstName} ${client.lastName}`,
       email: client.email,
       phone: client.phone
     } : undefined,
@@ -257,8 +257,7 @@ export function calculateForecast(period: "monthly" | "quarterly" | "yearly" = "
       period: periodStart.toLocaleDateString("en-US", {
         month: period === "yearly" ? undefined : "short",
         year: "numeric",
-        quarter: period === "quarterly" ? undefined : undefined
-      }),
+      } as any),
       committed: opportunitiesInPeriod
         .filter(opp => opp.probability >= 75)
         .reduce((sum, opp) => sum + opp.expectedRevenue, 0),

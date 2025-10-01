@@ -573,7 +573,6 @@ export interface CampaignsTranslations {
   unsubscribeRate: string;
   engagement: string;
   reach: string;
-  frequency: string;
   campaignCreated: string;
   campaignUpdated: string;
   campaignDeleted: string;

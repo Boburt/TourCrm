@@ -14,16 +14,16 @@ import {
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import {
-  Flight,
   Transfer,
   Visa,
   Meal,
   ExtraService,
   PackagePricing,
 } from "@/lib/schemas/package.schema";
+import { PackageFlight } from "./flight-input-form";
 
 interface PackagePricingCalculatorProps {
-  flights: Flight[];
+  flights: PackageFlight[];
   hotelCount: number;
   transfers: Transfer[];
   visas: Visa[];

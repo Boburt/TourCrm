@@ -63,8 +63,8 @@ const getStep1Schema = (t: any) => z.object({
 const getStep2Schema = (t: any) => z.object({
   hotelId: z.string().uuid(t("bookings.wizard.pleaseSelectHotel")),
   roomId: z.string().uuid(t("bookings.wizard.pleaseSelectRoom")),
-  checkInDate: z.date({ required_error: t("bookings.wizard.checkInRequired") }),
-  checkOutDate: z.date({ required_error: t("bookings.wizard.checkOutRequired") }),
+  checkInDate: z.date({ message: t("bookings.wizard.checkInRequired") }),
+  checkOutDate: z.date({ message: t("bookings.wizard.checkOutRequired") }),
   adults: z.number().min(1, t("bookings.wizard.adultRequired")),
   children: z.number().min(0),
   infants: z.number().min(0),
@@ -82,8 +82,7 @@ const step3Schema = z.object({
 });
 
 // bookingFormSchema will be created in the component after we have the t function
-
-type BookingFormValues = z.infer<typeof bookingFormSchema>;
+// Type will be inferred inside the component
 
 interface BookingWizardProps {
   clients: Client[];
@@ -99,6 +98,7 @@ export function BookingWizard({ clients, hotels, rooms }: BookingWizardProps) {
   const step1Schema = getStep1Schema(t);
   const step2Schema = getStep2Schema(t);
   const bookingFormSchema = step1Schema.merge(step2Schema).merge(step3Schema);
+  type BookingFormValues = z.infer<typeof bookingFormSchema>;
   const steps = getSteps(t);
   const [currentStep, setCurrentStep] = React.useState(1);
   const [isSubmitting, setIsSubmitting] = React.useState(false);

@@ -14,7 +14,6 @@ import {
   getOpportunitiesByStage,
   getOpportunitiesByAssignee,
   getRecentOpportunities,
-  getUpcomingCloseDates,
   searchOpportunities,
   calculateForecast
 } from "@/lib/mock-data";
@@ -264,10 +263,12 @@ export async function getWonOpportunities(params?: {
   let wonOpportunities = mockOpportunities.filter(opp => opp.stage === "closed_won");
 
   if (params?.startDate && params?.endDate) {
+    const startDate = params.startDate;
+    const endDate = params.endDate;
     wonOpportunities = wonOpportunities.filter(opp =>
       opp.closedAt &&
-      opp.closedAt >= params.startDate &&
-      opp.closedAt <= params.endDate
+      opp.closedAt >= startDate &&
+      opp.closedAt <= endDate
     );
   }
 

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Employee } from "@/lib/schemas/employee.schema";
-import { DataTable } from "@/components/data-table";
+import { TranslatedDataTable } from "@/components/ui/translated-data-table";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -182,12 +182,12 @@ export function EmployeeList({
   ];
 
   return (
-    <DataTable
+    <TranslatedDataTable
       columns={columns}
       data={employees}
-      isLoading={isLoading}
       searchKey="lastName"
       searchPlaceholder={employeesT('searchByLastName')}
+      namespace="employees"
     />
   );
 }

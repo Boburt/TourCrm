@@ -50,7 +50,7 @@ export function CreateHotelDialog({ onHotelCreated }: CreateHotelDialogProps) {
   const [open, setOpen] = React.useState(false);
   const [isLoading, setIsLoading] = React.useState(false);
 
-  const form = useForm<CreateHotel>({
+  const form = useForm({
     resolver: zodResolver(CreateHotelSchema),
     defaultValues: {
       name: "",

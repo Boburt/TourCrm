@@ -63,10 +63,10 @@ export default function TourDetailPage() {
     const loadTour = async () => {
       setIsLoading(true);
       const result = await getTourById(params.id as string);
-      if (result.success) {
+      if (result.success && result.data) {
         setTour(result.data);
         const guideResult = await getGuideById(result.data.guideId);
-        if (guideResult.success) {
+        if (guideResult.success && guideResult.data) {
           setGuide(guideResult.data);
         }
       } else {

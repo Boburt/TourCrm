@@ -110,6 +110,7 @@ export function TourCreationWizard() {
       const tourData = {
         ...values,
         date: new Date(values.date),
+        status: "scheduled" as const,
         duration: 8,
         guideId: crypto.randomUUID(),
         route: routePoints,
@@ -122,6 +123,7 @@ export function TourCreationWizard() {
         notIncluded: [t("toursComponents.tourCreationWizard.meals"), t("toursComponents.tourCreationWizard.personalExpenses")],
         requirements: [t("toursComponents.tourCreationWizard.comfortableShoes"), t("toursComponents.tourCreationWizard.water")],
         weatherDependent: false,
+        photos: [],
         createdBy: "current-user",
       };
 

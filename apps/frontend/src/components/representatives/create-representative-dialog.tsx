@@ -50,7 +50,7 @@ export function CreateRepresentativeDialog({
   const [open, setOpen] = React.useState(false);
   const [isLoading, setIsLoading] = React.useState(false);
 
-  const form = useForm<CreateRepresentative>({
+  const form = useForm({
     resolver: zodResolver(CreateRepresentativeSchema),
     defaultValues: {
       firstName: "",

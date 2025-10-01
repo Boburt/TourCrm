@@ -65,7 +65,7 @@ export function InspectionForm({
     }>
   >(inspection?.issues || []);
 
-  const form = useForm<CreateInspection>({
+  const form = useForm({
     resolver: zodResolver(CreateInspectionSchema),
     defaultValues: inspection
       ? {
@@ -105,7 +105,7 @@ export function InspectionForm({
 
   React.useEffect(() => {
     const avg = Math.round(
-      (watchCleanliness + watchAmenities + watchMaintenance) / 3
+      ((watchCleanliness || 0) + (watchAmenities || 0) + (watchMaintenance || 0)) / 3
     );
     form.setValue("overallRating", avg);
   }, [watchCleanliness, watchAmenities, watchMaintenance, form]);
@@ -239,7 +239,7 @@ export function InspectionForm({
                       min={1}
                       max={5}
                       step={1}
-                      value={[field.value]}
+                      value={[field.value || 0]}
                       onValueChange={(value) => field.onChange(value[0])}
                       disabled={isLoading}
                       className="w-full"
@@ -264,7 +264,7 @@ export function InspectionForm({
                       min={1}
                       max={5}
                       step={1}
-                      value={[field.value]}
+                      value={[field.value || 0]}
                       onValueChange={(value) => field.onChange(value[0])}
                       disabled={isLoading}
                       className="w-full"
@@ -289,7 +289,7 @@ export function InspectionForm({
                       min={1}
                       max={5}
                       step={1}
-                      value={[field.value]}
+                      value={[field.value || 0]}
                       onValueChange={(value) => field.onChange(value[0])}
                       disabled={isLoading}
                       className="w-full"

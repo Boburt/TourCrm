@@ -201,34 +201,33 @@ export function PackageDetails({ pkg }: PackageDetailsProps) {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Plane className="h-5 w-5" />
-                Flights ({pkg.flights.length})
+                Flights ({pkg.charterFlights?.length || 0})
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {pkg.flights.length === 0 ? (
+              {(pkg.charterFlights?.length || 0) === 0 ? (
                 <p className="text-sm text-muted-foreground">No flights added</p>
               ) : (
                 <div className="space-y-4">
-                  {pkg.flights.map((flight) => (
+                  {(pkg.charterFlights || []).map((flight) => (
                     <div
                       key={flight.id}
                       className="flex items-center justify-between border-b pb-4 last:border-0 last:pb-0"
                     >
                       <div>
                         <p className="font-medium">
-                          {flight.airline} {flight.flightNumber}
+                          Flight ID: {flight.flightId}
                         </p>
                         <p className="text-sm text-muted-foreground">
-                          {flight.departureCity} → {flight.arrivalCity}
+                          {flight.seatsBooked} seats booked
                         </p>
                         <p className="text-xs text-muted-foreground">
-                          {new Date(flight.departureDate).toLocaleDateString()} at{" "}
-                          {flight.departureTime}
+                          Booking Date: {new Date(flight.bookingDate).toLocaleDateString()}
                         </p>
                       </div>
                       <div className="text-right">
-                        <p className="font-medium">${flight.price}</p>
-                        <Badge variant="secondary">{flight.flightClass}</Badge>
+                        <p className="font-medium">${flight.totalPrice}</p>
+                        <p className="text-xs text-muted-foreground">${flight.pricePerSeat}/seat</p>
                       </div>
                     </div>
                   ))}

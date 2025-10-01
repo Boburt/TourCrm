@@ -66,11 +66,31 @@ export async function updateClient(data: UpdateClient) {
       return { success: false, error: "Client not found" };
     }
 
-    clients[index] = {
+    const updatedClient: Client = {
       ...clients[index],
       ...validated,
+      preferences: validated.preferences
+        ? {
+            ...clients[index].preferences,
+            ...validated.preferences,
+            preferredDestinations:
+              validated.preferences.preferredDestinations ??
+              clients[index].preferences?.preferredDestinations ??
+              [],
+            dietaryRestrictions:
+              validated.preferences.dietaryRestrictions ??
+              clients[index].preferences?.dietaryRestrictions ??
+              [],
+            language:
+              validated.preferences.language ??
+              clients[index].preferences?.language ??
+              "ru",
+          }
+        : clients[index].preferences,
       updatedAt: new Date(),
     };
+
+    clients[index] = updatedClient;
 
     revalidatePath("/clients");
     revalidatePath(`/clients/${validated.id}`);

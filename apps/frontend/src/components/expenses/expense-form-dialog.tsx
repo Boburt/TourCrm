@@ -90,7 +90,7 @@ export function ExpenseFormDialog({
 }: ExpenseFormDialogProps) {
   const [isLoading, setIsLoading] = React.useState(false);
 
-  const form = useForm<CreateExpense>({
+  const form = useForm({
     resolver: zodResolver(CreateExpenseSchema),
     defaultValues: expense
       ? {

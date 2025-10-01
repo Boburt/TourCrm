@@ -16,11 +16,11 @@ export function exportGuestListToPDF(tour: Tour, guide: Guide | null): void {
   yPos += 15;
 
   doc.setFontSize(12);
-  doc.setFont(undefined, "bold");
+  doc.setFont(undefined as any, "bold");
   doc.text(tour.name, 20, yPos);
   yPos += 8;
 
-  doc.setFont(undefined, "normal");
+  doc.setFont(undefined as any, "normal");
   doc.setFontSize(10);
   doc.text(`Date: ${format(new Date(tour.date), "MMMM dd, yyyy")}`, 20, yPos);
   yPos += 6;
@@ -46,7 +46,7 @@ export function exportGuestListToPDF(tour: Tour, guide: Guide | null): void {
   yPos += 15;
 
   if (tour.participants.length > 0) {
-    doc.setFont(undefined, "bold");
+    doc.setFont(undefined as any, "bold");
     doc.setFontSize(12);
     doc.text("Guest List", 20, yPos);
     yPos += 10;
@@ -62,7 +62,7 @@ export function exportGuestListToPDF(tour: Tour, guide: Guide | null): void {
     doc.line(20, yPos, pageWidth - 20, yPos);
     yPos += 5;
 
-    doc.setFont(undefined, "normal");
+    doc.setFont(undefined as any, "normal");
     tour.participants.forEach((participant, index) => {
       if (yPos > 270) {
         doc.addPage();
@@ -90,7 +90,7 @@ export function exportGuestListToPDF(tour: Tour, guide: Guide | null): void {
       }
     });
   } else {
-    doc.setFont(undefined, "normal");
+    doc.setFont(undefined as any, "normal");
     doc.text("No participants registered yet.", 20, yPos);
   }
 
@@ -157,12 +157,12 @@ export function exportPLReportToPDF(
   });
 
   doc.setFontSize(14);
-  doc.setFont(undefined, "bold");
+  doc.setFont(undefined as any, "bold");
   doc.text("Summary", 20, yPos);
   yPos += 10;
 
   doc.setFontSize(11);
-  doc.setFont(undefined, "normal");
+  doc.setFont(undefined as any, "normal");
 
   doc.setFillColor(240, 253, 244);
   doc.rect(20, yPos - 5, pageWidth - 40, 8, "F");
@@ -192,7 +192,7 @@ export function exportPLReportToPDF(
   );
   yPos += 10;
 
-  doc.setFont(undefined, "bold");
+  doc.setFont(undefined as any, "bold");
   doc.setFillColor(
     netProfit >= 0 ? 240 : 254,
     netProfit >= 0 ? 253 : 242,
@@ -211,16 +211,16 @@ export function exportPLReportToPDF(
   );
   yPos += 8;
 
-  doc.setFont(undefined, "normal");
+  doc.setFont(undefined as any, "normal");
   doc.text(`Profit Margin: ${profitMargin.toFixed(2)}%`, 25, yPos);
   yPos += 15;
 
-  doc.setFont(undefined, "bold");
+  doc.setFont(undefined as any, "bold");
   doc.setFontSize(14);
   doc.text("Expenses by Category", 20, yPos);
   yPos += 10;
 
-  doc.setFont(undefined, "normal");
+  doc.setFont(undefined as any, "normal");
   doc.setFontSize(10);
 
   Object.entries(expensesByCategory)
@@ -275,12 +275,12 @@ export function exportPackageToPDF(pkg: TourPackage): void {
   yPos += 15;
 
   doc.setFontSize(16);
-  doc.setFont(undefined, "bold");
+  doc.setFont(undefined as any, "bold");
   doc.text(pkg.name, 20, yPos);
   yPos += 10;
 
   doc.setFontSize(10);
-  doc.setFont(undefined, "normal");
+  doc.setFont(undefined as any, "normal");
   doc.setTextColor(128, 128, 128);
   doc.text(`Package ID: ${pkg.id}`, 20, yPos);
   yPos += 6;
@@ -296,12 +296,12 @@ export function exportPackageToPDF(pkg: TourPackage): void {
   }
 
   doc.setFontSize(12);
-  doc.setFont(undefined, "bold");
+  doc.setFont(undefined as any, "bold");
   doc.text("Trip Information", 20, yPos);
   yPos += 8;
 
   doc.setFontSize(10);
-  doc.setFont(undefined, "normal");
+  doc.setFont(undefined as any, "normal");
   doc.text(`Destination: ${pkg.destination}`, 25, yPos);
   yPos += 6;
   doc.text(
@@ -313,29 +313,29 @@ export function exportPackageToPDF(pkg: TourPackage): void {
   doc.text(`Max Participants: ${pkg.maxParticipants}`, 25, yPos);
   yPos += 10;
 
-  if (pkg.flights.length > 0) {
-    doc.setFont(undefined, "bold");
+  if (pkg.charterFlights && pkg.charterFlights.length > 0) {
+    doc.setFont(undefined as any, "bold");
     doc.setFontSize(12);
-    doc.text(`Flights (${pkg.flights.length})`, 20, yPos);
+    doc.text(`Flights (${pkg.charterFlights.length})`, 20, yPos);
     yPos += 8;
 
     doc.setFontSize(9);
-    doc.setFont(undefined, "normal");
-    pkg.flights.forEach((flight, index) => {
+    doc.setFont(undefined as any, "normal");
+    pkg.charterFlights.forEach((flight, index) => {
       if (yPos > 260) {
         doc.addPage();
         yPos = 20;
       }
 
-      doc.text(`${index + 1}. ${flight.airline} ${flight.flightNumber}`, 25, yPos);
+      doc.text(`${index + 1}. Flight ID: ${flight.flightId}`, 25, yPos);
       yPos += 5;
       doc.text(
-        `   ${flight.departureCity} → ${flight.arrivalCity} | ${format(new Date(flight.departureDate), "MMM dd")} at ${flight.departureTime}`,
+        `   Seats: ${flight.seatsBooked} | Booking Date: ${format(new Date(flight.bookingDate), "MMM dd")}`,
         25,
         yPos
       );
       yPos += 5;
-      doc.text(`   Class: ${flight.flightClass} | Price: $${flight.price}`, 25, yPos);
+      doc.text(`   Price: $${flight.totalPrice} ($${flight.pricePerSeat}/seat)`, 25, yPos);
       yPos += 7;
     });
   }
@@ -346,13 +346,13 @@ export function exportPackageToPDF(pkg: TourPackage): void {
       yPos = 20;
     }
 
-    doc.setFont(undefined, "bold");
+    doc.setFont(undefined as any, "bold");
     doc.setFontSize(12);
     doc.text(`Hotels (${pkg.hotelIds.length})`, 20, yPos);
     yPos += 8;
 
     doc.setFontSize(10);
-    doc.setFont(undefined, "normal");
+    doc.setFont(undefined as any, "normal");
     doc.text(`${pkg.hotelIds.length} hotel(s) included`, 25, yPos);
     yPos += 10;
   }
@@ -362,13 +362,13 @@ export function exportPackageToPDF(pkg: TourPackage): void {
     yPos = 20;
   }
 
-  doc.setFont(undefined, "bold");
+  doc.setFont(undefined as any, "bold");
   doc.setFontSize(14);
   doc.text("Pricing Breakdown", 20, yPos);
   yPos += 10;
 
   doc.setFontSize(10);
-  doc.setFont(undefined, "normal");
+  doc.setFont(undefined as any, "normal");
 
   const pricingItems = [
     { label: "Flights Cost", value: pkg.pricing.flightCost },
@@ -391,14 +391,14 @@ export function exportPackageToPDF(pkg: TourPackage): void {
   doc.line(25, yPos, pageWidth - 25, yPos);
   yPos += 6;
 
-  doc.setFont(undefined, "bold");
+  doc.setFont(undefined as any, "bold");
   doc.text("Total Cost", 25, yPos);
   doc.text(`$${pkg.pricing.totalCost.toFixed(2)}`, pageWidth - 25, yPos, {
     align: "right",
   });
   yPos += 8;
 
-  doc.setFont(undefined, "normal");
+  doc.setFont(undefined as any, "normal");
   doc.setTextColor(0, 150, 0);
   doc.text(`Margin (${pkg.pricing.marginPercent}%)`, 25, yPos);
   doc.text(`+$${pkg.pricing.marginAmount.toFixed(2)}`, pageWidth - 25, yPos, {
@@ -410,7 +410,7 @@ export function exportPackageToPDF(pkg: TourPackage): void {
   doc.line(25, yPos, pageWidth - 25, yPos);
   yPos += 6;
 
-  doc.setFont(undefined, "bold");
+  doc.setFont(undefined as any, "bold");
   doc.text("Total Price", 25, yPos);
   doc.text(`$${pkg.pricing.totalPrice.toFixed(2)}`, pageWidth - 25, yPos, {
     align: "right",
@@ -418,7 +418,7 @@ export function exportPackageToPDF(pkg: TourPackage): void {
   yPos += 8;
 
   if (pkg.pricing.discount > 0) {
-    doc.setFont(undefined, "normal");
+    doc.setFont(undefined as any, "normal");
     doc.setTextColor(200, 0, 0);
     doc.text(
       `Discount (${pkg.pricing.discountType === "percent" ? `${pkg.pricing.discount}%` : `$${pkg.pricing.discount}`})`,
@@ -439,7 +439,7 @@ export function exportPackageToPDF(pkg: TourPackage): void {
     yPos += 6;
   }
 
-  doc.setFont(undefined, "bold");
+  doc.setFont(undefined as any, "bold");
   doc.setFontSize(12);
   doc.setFillColor(240, 253, 244);
   doc.rect(20, yPos - 5, pageWidth - 40, 10, "F");
@@ -450,12 +450,12 @@ export function exportPackageToPDF(pkg: TourPackage): void {
   yPos += 15;
 
   if (pkg.inclusions.length > 0 && yPos < 250) {
-    doc.setFont(undefined, "bold");
+    doc.setFont(undefined as any, "bold");
     doc.setFontSize(11);
     doc.text("Inclusions", 20, yPos);
     yPos += 6;
 
-    doc.setFont(undefined, "normal");
+    doc.setFont(undefined as any, "normal");
     doc.setFontSize(9);
     pkg.inclusions.forEach((item) => {
       if (yPos > 270) {
@@ -469,12 +469,12 @@ export function exportPackageToPDF(pkg: TourPackage): void {
   }
 
   if (pkg.exclusions.length > 0 && yPos < 250) {
-    doc.setFont(undefined, "bold");
+    doc.setFont(undefined as any, "bold");
     doc.setFontSize(11);
     doc.text("Exclusions", 20, yPos);
     yPos += 6;
 
-    doc.setFont(undefined, "normal");
+    doc.setFont(undefined as any, "normal");
     doc.setFontSize(9);
     pkg.exclusions.forEach((item) => {
       if (yPos > 270) {

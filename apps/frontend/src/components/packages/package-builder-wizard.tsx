@@ -38,14 +38,13 @@ import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { createPackage, calculatePackagePricing } from "@/app/actions";
 import {
-  Flight,
   Transfer,
   Visa,
   Meal,
   ExtraService,
   PackagePricing,
 } from "@/lib/schemas/package.schema";
-import { FlightInputForm } from "./flight-input-form";
+import { FlightInputForm, PackageFlight } from "./flight-input-form";
 import { PackagePricingCalculator } from "./package-pricing-calculator";
 
 const basicInfoSchema = z.object({
@@ -63,7 +62,7 @@ export function PackageBuilderWizard() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [completedSteps, setCompletedSteps] = useState<string[]>([]);
 
-  const [flights, setFlights] = useState<Flight[]>([]);
+  const [flights, setFlights] = useState<PackageFlight[]>([]);
   const [selectedHotels, setSelectedHotels] = useState<string[]>([]);
   const [transfers, setTransfers] = useState<Transfer[]>([]);
   const [visas, setVisas] = useState<Visa[]>([]);
@@ -71,7 +70,7 @@ export function PackageBuilderWizard() {
   const [extras, setExtras] = useState<ExtraService[]>([]);
   const [pricing, setPricing] = useState<PackagePricing | null>(null);
 
-  const form = useForm<z.infer<typeof basicInfoSchema>>({
+  const form = useForm({
     resolver: zodResolver(basicInfoSchema),
     defaultValues: {
       name: "",
@@ -129,6 +128,8 @@ export function PackageBuilderWizard() {
         inclusions: [],
         exclusions: [],
         tags: [],
+        photos: [],
+        charterFlights: [],
         isPublic: false,
         createdBy: "current-user",
       };

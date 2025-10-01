@@ -62,9 +62,21 @@ export const CreateClientSchema = ClientSchema.omit({
   totalBookings: true,
   totalSpent: true,
   loyaltyPoints: true,
+}).extend({
+  segment: ClientSegmentSchema.optional().default("regular"),
+  status: ClientStatusSchema.optional().default("active"),
+  tags: z.array(z.string()).optional().default([]),
+  source: z
+    .enum(["website", "phone", "email", "referral", "social", "other"])
+    .optional()
+    .default("website"),
 });
 
-export const UpdateClientSchema = ClientSchema.partial().required({ id: true });
+export const UpdateClientSchema = ClientSchema.partial()
+  .required({ id: true })
+  .extend({
+    preferences: ClientPreferencesSchema.partial().optional(),
+  });
 
 export type Client = z.infer<typeof ClientSchema>;
 export type ClientSegment = z.infer<typeof ClientSegmentSchema>;

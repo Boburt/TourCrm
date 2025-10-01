@@ -46,7 +46,7 @@ interface FutureCostFormProps {
 export function FutureCostForm({ cost, open, onOpenChange, onSuccess }: FutureCostFormProps) {
   const [isLoading, setIsLoading] = useState(false)
 
-  const form = useForm<CreateFutureCost>({
+  const form = useForm({
     resolver: zodResolver(createFutureCostSchema),
     defaultValues: {
       type: cost?.type ?? 'other',
@@ -164,13 +164,13 @@ export function FutureCostForm({ cost, open, onOpenChange, onSuccess }: FutureCo
                       )}
                     >
                       <CalendarIcon className="mr-2 h-4 w-4" />
-                      {form.watch('dueDate') ? format(form.watch('dueDate'), 'PPP') : 'Pick a date'}
+                      {form.watch('dueDate') ? format(form.watch('dueDate') as Date, 'PPP') : 'Pick a date'}
                     </Button>
                   </PopoverTrigger>
                   <PopoverContent className="w-auto p-0">
                     <Calendar
                       mode="single"
-                      selected={form.watch('dueDate')}
+                      selected={form.watch('dueDate') as Date}
                       onSelect={(date) => date && form.setValue('dueDate', date)}
                       initialFocus
                     />
